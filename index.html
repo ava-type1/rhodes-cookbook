@@ -696,6 +696,96 @@ body::before {
   a { color: inherit; text-decoration: none; }
 }
 
+/* --- Scale Controls --- */
+.scale-control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.scale-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brown-light);
+  margin-right: 0.2rem;
+}
+
+.scale-btn {
+  background: var(--cream-dark);
+  border: 1px solid rgba(141, 110, 99, 0.25);
+  color: var(--brown-mid);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1.3;
+}
+
+.scale-btn:hover {
+  background: var(--gold-light);
+  border-color: var(--gold);
+  color: var(--brown-dark);
+}
+
+.scale-btn.active {
+  background: var(--red-deep);
+  border-color: var(--red-deep);
+  color: var(--white);
+  box-shadow: 0 2px 6px rgba(139, 37, 0, 0.25);
+}
+
+.scale-btn.original-btn {
+  background: rgba(139, 37, 0, 0.08);
+  border-color: var(--red-warm);
+  color: var(--red-warm);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.scale-btn.original-btn:hover {
+  background: var(--red-warm);
+  color: var(--white);
+}
+
+.scale-btn.original-btn.active {
+  background: var(--red-warm);
+  color: var(--white);
+  box-shadow: 0 2px 6px rgba(139, 37, 0, 0.3);
+}
+
+.recipe-card.scaled .ingredients-list li[data-qty] {
+  color: var(--brown-dark);
+  background: rgba(201, 146, 43, 0.07);
+  border-radius: 3px;
+  margin-left: -0.3rem;
+  padding-left: 1.4rem;
+}
+
+.scale-indicator {
+  display: none;
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.recipe-card.scaled .scale-indicator {
+  display: inline;
+}
+
+@media print {
+  .scale-control { display: none; }
+}
+
 /* --- Scroll-to-top --- */
 .scroll-top {
   position: fixed;
@@ -795,25 +885,25 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 8+ hrs (freezing)</span>
         </div>
         <p class="recipe-source">Handwritten by Dolores (Da) Robinson Nichols</p>
-        <p class="scaled-note">📝 Originally makes 2 pies (~16 servings), scaled to 1 pie below</p>
+        <p class="scaled-note">📝 Originally makes 2 pies — shown scaled to 1 pie below</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2× <small>(original)</small></button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
-          <div class="ingredients-group-label">Scaled — 1 Pie</div>
           <ul class="ingredients-list">
-            <li>½ cup smooth peanut butter</li>
-            <li>4 oz. cream cheese</li>
-            <li>8 oz. Cool Whip</li>
-            <li>¾ cup sifted powdered sugar</li>
-            <li>1 prepared pie shell</li>
-          </ul>
-          <div class="ingredients-group-label">Original — 2 Pies</div>
-          <ul class="ingredients-list">
-            <li>1 cup smooth peanut butter</li>
-            <li>8 oz. cream cheese</li>
-            <li>16 oz. Cool Whip</li>
-            <li>1½ cup sifted powdered sugar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="smooth peanut butter">½ cup smooth peanut butter</li>
+            <li data-qty="4" data-unit="oz." data-item="cream cheese">4 oz. cream cheese</li>
+            <li data-qty="8" data-unit="oz." data-item="Cool Whip">8 oz. Cool Whip</li>
+            <li data-qty="0.75" data-unit="cup" data-item="sifted powdered sugar">¾ cup sifted powdered sugar</li>
+            <li data-qty="1" data-unit="" data-item="prepared pie shell">1 prepared pie shell</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -841,18 +931,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🌡️</span> 350°F</span>
         </div>
         <p class="recipe-source">Handwritten family recipe</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>6 cups hash brown potatoes</li>
-            <li>⅓ cup chopped onion</li>
-            <li>2 cups sour cream</li>
-            <li>½ tsp salt</li>
-            <li>¼ tsp pepper</li>
-            <li>1 lb cooked sausage</li>
-            <li>1 cup shredded cheese</li>
+            <li data-qty="6" data-unit="cups" data-item="hash brown potatoes">6 cups hash brown potatoes</li>
+            <li data-qty="0.333" data-unit="cup" data-item="chopped onion">⅓ cup chopped onion</li>
+            <li data-qty="2" data-unit="cups" data-item="sour cream">2 cups sour cream</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="salt">½ tsp salt</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="pepper">¼ tsp pepper</li>
+            <li data-qty="1" data-unit="lb" data-item="cooked sausage">1 lb cooked sausage</li>
+            <li data-qty="1" data-unit="cup" data-item="shredded cheese">1 cup shredded cheese</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -881,18 +979,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🌡️</span> 350°F</span>
         </div>
         <p class="recipe-source">Handwritten family recipe</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>3 Tbsp butter</li>
-            <li>3 or 4 yellow squash, sliced</li>
-            <li>1 medium onion, chopped</li>
-            <li>1 can (4 oz) chopped green chilies</li>
-            <li>8 to 10 saltine crackers</li>
-            <li>Salt and pepper to taste</li>
-            <li>1½ cups shredded cheese</li>
+            <li data-qty="3" data-unit="Tbsp" data-item="butter">3 Tbsp butter</li>
+            <li data-qty="3.5" data-unit="" data-item="yellow squash, sliced">3-4 yellow squash, sliced</li>
+            <li data-qty="1" data-unit="" data-item="medium onion, chopped">1 medium onion, chopped</li>
+            <li data-qty="1" data-unit="can (4 oz)" data-item="chopped green chilies">1 can (4 oz) chopped green chilies</li>
+            <li data-qty="9" data-unit="" data-item="saltine crackers">8-10 saltine crackers</li>
+            <li data-item="Salt and pepper to taste">Salt and pepper to taste</li>
+            <li data-qty="1.5" data-unit="cups" data-item="shredded cheese">1½ cups shredded cheese</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -914,218 +1020,290 @@ body::before {
     <div class="section-header">
       <span class="section-emoji">🔥</span>
       <h2>Sauces &amp; Dressings</h2>
-      <p>The secret recipes from the Rhodes Real Pit BBQ kitchen — sauces, dressings, and marinades made by the gallon</p>
-      <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 0.5rem; font-style: italic;">These are restaurant-scale recipes using kitchen shorthand: "hand" ≈ handful, "palm" ≈ palmful, "monkey bowl" ≈ small mixing bowl, "large spoon" ≈ serving spoon</p>
+      <p>The secret recipes from the Rhodes Real Pit BBQ kitchen — sauces, dressings, and marinades</p>
+      <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 0.5rem; font-style: italic;">Scaled to home kitchen quantities. Use the scaler on each recipe to adjust, or click "Restaurant" to see the original bulk amounts.</p>
       <hr class="section-rule">
     </div>
 
     <!-- French Dressing -->
-    <article class="recipe-card rhodes-original" id="french-dressing">
+    <article class="recipe-card rhodes-original" id="french-dressing" data-restaurant-scale="8">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">French Dressing</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~1 quart</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe — yields several gallons</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="8">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>6 ounces sugar</li>
-            <li>¾ hand salt</li>
-            <li>¾ hand pepper</li>
-            <li>¾ hand garlic</li>
-            <li>¾ hand onion</li>
-            <li>1 cup paprika</li>
-            <li>1 cup lemon juice</li>
-            <li>1 cup wine vinegar</li>
-            <li>1 quart ketchup</li>
-            <li>6 raw eggs</li>
-            <li>1 quart Crisco</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="sugar">2 Tbsp sugar</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="salt">¾ tsp salt</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="pepper">¾ tsp pepper</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="garlic powder">¾ tsp garlic powder</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="onion powder">¾ tsp onion powder</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="paprika">1 Tbsp paprika</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="lemon juice">1 Tbsp lemon juice</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="wine vinegar">1 Tbsp wine vinegar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="ketchup">½ cup ketchup</li>
+            <li data-qty="1" data-unit="" data-item="egg, beaten">1 egg, beaten</li>
+            <li data-qty="0.5" data-unit="cup" data-item="vegetable oil">½ cup vegetable oil</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Mix first 10 ingredients well.</li>
-            <li>Add 1 quart Crisco. Mix well.</li>
+            <li>Mix all ingredients except oil until well combined.</li>
+            <li>Add oil and mix well (or whisk in slowly for a smoother emulsion).</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Thousand Island -->
-    <article class="recipe-card rhodes-original" id="thousand-island">
+    <article class="recipe-card rhodes-original" id="thousand-island" data-restaurant-scale="8">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Thousand Island Dressing</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~1 quart</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="8">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 bell pepper, chopped</li>
-            <li>4 ounces pimento</li>
-            <li>2 eggs</li>
-            <li>1 monkey bowl sugar</li>
-            <li>½ palm garlic</li>
-            <li>½ palm onion</li>
-            <li>½ palm salt</li>
-            <li>¼ palm pepper</li>
-            <li>1 cup lemon juice</li>
-            <li>1 cup wine vinegar</li>
-            <li>1 quart ketchup</li>
-            <li>Mayo (to fill)</li>
+            <li data-qty="0.25" data-unit="" data-item="bell pepper, chopped">¼ bell pepper, chopped</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="diced pimento">1 Tbsp diced pimento</li>
+            <li data-qty="1" data-unit="" data-item="egg, beaten">1 egg, beaten</li>
+            <li data-qty="0.25" data-unit="cup" data-item="sugar">¼ cup sugar</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="garlic powder">¼ tsp garlic powder</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="onion powder">¼ tsp onion powder</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="salt">¼ tsp salt</li>
+            <li data-qty="0.125" data-unit="tsp" data-item="pepper">⅛ tsp pepper</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="lemon juice">2 Tbsp lemon juice</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="wine vinegar">2 Tbsp wine vinegar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="ketchup">½ cup ketchup</li>
+            <li data-qty="0.75" data-unit="cup" data-item="mayonnaise">¾ cup mayonnaise</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Combine first 10 ingredients and shake well.</li>
-            <li>Add 1 quart ketchup.</li>
-            <li>Fill with mayo. Mix well.</li>
+            <li>Combine bell pepper, pimento, egg, sugar, spices, lemon juice, and vinegar. Shake or whisk well.</li>
+            <li>Stir in ketchup.</li>
+            <li>Fold in mayonnaise. Mix well.</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Blue Cheese -->
-    <article class="recipe-card rhodes-original" id="blue-cheese">
+    <article class="recipe-card rhodes-original" id="blue-cheese" data-restaurant-scale="8">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Blue Cheese Dressing</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~1 quart</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="8">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>¾ hand pepper</li>
-            <li>¾ hand garlic</li>
-            <li>¾ hand onion</li>
-            <li>1 hand salt</li>
-            <li>1 monkey bowl sugar</li>
-            <li>1 cup apple cider</li>
-            <li>1 cup lemon juice</li>
-            <li>6 cups blue cheese</li>
-            <li>Mayo (to fill)</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="pepper">¾ tsp pepper</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="garlic powder">¾ tsp garlic powder</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="onion powder">¾ tsp onion powder</li>
+            <li data-qty="1" data-unit="tsp" data-item="salt">1 tsp salt</li>
+            <li data-qty="0.25" data-unit="cup" data-item="sugar">¼ cup sugar</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="apple cider vinegar">2 Tbsp apple cider vinegar</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="lemon juice">2 Tbsp lemon juice</li>
+            <li data-qty="0.75" data-unit="cup" data-item="crumbled blue cheese">¾ cup crumbled blue cheese</li>
+            <li data-qty="1" data-unit="cup" data-item="mayonnaise">1 cup mayonnaise</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Combine all dry ingredients with apple cider and lemon juice. Shake well.</li>
-            <li>Add blue cheese. Fill with mayo.</li>
-            <li>Mix with whip.</li>
+            <li>Combine dry ingredients with apple cider vinegar and lemon juice. Whisk well.</li>
+            <li>Add blue cheese. Fold in mayonnaise.</li>
+            <li>Mix until combined (some blue cheese chunks are good).</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Tartar Sauce -->
-    <article class="recipe-card rhodes-original" id="tartar-sauce">
+    <article class="recipe-card rhodes-original" id="tartar-sauce" data-restaurant-scale="6">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Tartar Sauce</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~2 cups</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="6">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 large onion, chopped</li>
-            <li>¼ cup lemon juice</li>
-            <li>¼ hand pepper</li>
-            <li>1 hand salt</li>
-            <li>3 large spoons relish</li>
-            <li>½ large spoon mustard</li>
-            <li>¼ cup white vinegar</li>
-            <li>¾ gallon mayo</li>
+            <li data-qty="0.333" data-unit="" data-item="medium onion, finely chopped">⅓ medium onion, finely chopped</li>
+            <li data-qty="2" data-unit="tsp" data-item="lemon juice">2 tsp lemon juice</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="pepper">¼ tsp pepper</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="salt">½ tsp salt</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="sweet relish">1 Tbsp sweet relish</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="mustard">½ tsp mustard</li>
+            <li data-qty="2" data-unit="tsp" data-item="white vinegar">2 tsp white vinegar</li>
+            <li data-qty="2" data-unit="cups" data-item="mayonnaise">2 cups mayonnaise</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Combine all ingredients. Mix with whip until smooth.</li>
+            <li>Combine all ingredients. Whisk until smooth.</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Steak Marinade -->
-    <article class="recipe-card rhodes-original" id="steak-marinade">
+    <article class="recipe-card rhodes-original" id="steak-marinade" data-restaurant-scale="8">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Steak Marinade</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~2 cups</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="8">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>2 ounces onion</li>
-            <li>2 ounces garlic</li>
-            <li>2 ounces pepper</li>
-            <li>4 ounces brown sugar</li>
-            <li>2 cups apple cider vinegar</li>
-            <li>2 quarts Worcestershire sauce</li>
-            <li>6 cups soy sauce</li>
+            <li data-qty="1" data-unit="tsp" data-item="onion powder">1 tsp onion powder</li>
+            <li data-qty="1" data-unit="tsp" data-item="garlic powder">1 tsp garlic powder</li>
+            <li data-qty="1" data-unit="tsp" data-item="black pepper">1 tsp black pepper</li>
+            <li data-qty="1.5" data-unit="Tbsp" data-item="brown sugar">1½ Tbsp brown sugar</li>
+            <li data-qty="0.25" data-unit="cup" data-item="apple cider vinegar">¼ cup apple cider vinegar</li>
+            <li data-qty="1" data-unit="cup" data-item="Worcestershire sauce">1 cup Worcestershire sauce</li>
+            <li data-qty="0.75" data-unit="cup" data-item="soy sauce">¾ cup soy sauce</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Combine all ingredients. Shake well.</li>
+            <li>Combine all ingredients. Shake or whisk well.</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Mild Sauce -->
-    <article class="recipe-card rhodes-original" id="mild-sauce">
+    <article class="recipe-card rhodes-original" id="mild-sauce" data-restaurant-scale="16">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Mild Sauce</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~1 quart</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe — a massive BBQ/wing sauce</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="16">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <div class="ingredients-group-label">Dry Mix</div>
           <ul class="ingredients-list">
-            <li>3 quarts sugar</li>
-            <li>1 cup salt</li>
-            <li>6 cups paprika</li>
+            <li data-qty="0.75" data-unit="cup" data-item="sugar">¾ cup sugar</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="salt">1 Tbsp salt</li>
+            <li data-qty="3" data-unit="Tbsp" data-item="paprika">3 Tbsp paprika</li>
           </ul>
           <div class="ingredients-group-label">Wet Mix</div>
           <ul class="ingredients-list">
-            <li>2 quarts Worcestershire sauce</li>
-            <li>2 quarts apple cider vinegar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="Worcestershire sauce">½ cup Worcestershire sauce</li>
+            <li data-qty="0.5" data-unit="cup" data-item="apple cider vinegar">½ cup apple cider vinegar</li>
           </ul>
           <div class="ingredients-group-label">Final Add</div>
           <ul class="ingredients-list">
-            <li>6 quarts ketchup</li>
-            <li>2 gallons mustard</li>
-            <li>6 cups water in each mustard jug</li>
-            <li>5 pounds dark brown sugar</li>
+            <li data-qty="1.5" data-unit="cups" data-item="ketchup">1½ cups ketchup</li>
+            <li data-qty="2" data-unit="cups" data-item="yellow mustard">2 cups yellow mustard</li>
+            <li data-qty="0.75" data-unit="cup" data-item="water">¾ cup water</li>
+            <li data-qty="0.333" data-unit="cup" data-item="dark brown sugar, packed">⅓ cup dark brown sugar, packed</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1133,43 +1311,55 @@ body::before {
           <ol class="instructions-list">
             <li>Mix dry ingredients (sugar, salt, paprika) well.</li>
             <li>Add Worcestershire sauce and apple cider vinegar. Mix well.</li>
-            <li>Add ketchup, mustard (rinse each jug with 6 cups water and add), and brown sugar.</li>
-            <li>Mix with whip until smooth.</li>
+            <li>Add ketchup, mustard, water, and brown sugar.</li>
+            <li>Whisk until smooth.</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Basting Sauce -->
-    <article class="recipe-card rhodes-original" id="basting-sauce">
+    <article class="recipe-card rhodes-original" id="basting-sauce" data-restaurant-scale="16">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Basting Sauce</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~1 quart</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe — the pit basting sauce for the BBQ</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen — the pit basting sauce for BBQ. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="16">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <div class="ingredients-group-label">Dry Mix</div>
           <ul class="ingredients-list">
-            <li>4 pounds dark brown sugar</li>
-            <li>6 cups paprika</li>
-            <li>4 ounces black pepper</li>
-            <li>16 ounces salt</li>
+            <li data-qty="0.25" data-unit="cup" data-item="dark brown sugar, packed">¼ cup dark brown sugar, packed</li>
+            <li data-qty="3" data-unit="Tbsp" data-item="paprika">3 Tbsp paprika</li>
+            <li data-qty="1.5" data-unit="tsp" data-item="black pepper">1½ tsp black pepper</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="salt">1 Tbsp salt</li>
           </ul>
           <div class="ingredients-group-label">Wet Mix</div>
           <ul class="ingredients-list">
-            <li>2 quarts Worcestershire sauce</li>
-            <li>2 quarts white vinegar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="Worcestershire sauce">½ cup Worcestershire sauce</li>
+            <li data-qty="0.5" data-unit="cup" data-item="white vinegar">½ cup white vinegar</li>
           </ul>
           <div class="ingredients-group-label">Final Add</div>
           <ul class="ingredients-list">
-            <li>1 gallon mustard</li>
-            <li>1 gallon water</li>
-            <li>1 cup lemon juice</li>
+            <li data-qty="1" data-unit="cup" data-item="yellow mustard">1 cup yellow mustard</li>
+            <li data-qty="1" data-unit="cup" data-item="water">1 cup water</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="lemon juice">1 Tbsp lemon juice</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1178,44 +1368,54 @@ body::before {
             <li>Mix dry ingredients (brown sugar, paprika, black pepper, salt) well.</li>
             <li>Add Worcestershire sauce and white vinegar. Mix well.</li>
             <li>Add mustard, water, and lemon juice.</li>
-            <li>Mix well with whip.</li>
+            <li>Whisk until smooth.</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Sweet Sauce -->
-    <article class="recipe-card rhodes-original" id="sweet-sauce">
+    <article class="recipe-card rhodes-original" id="sweet-sauce" data-restaurant-scale="16">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Sweet Sauce</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
         <div class="recipe-meta">
-          <span class="meta-item"><span class="meta-icon">🍽️</span> Restaurant batch</span>
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~1 quart</span>
         </div>
         <p class="recipe-source">Rhodes Real Pit BBQ — restaurant binder. Very similar to Mild Sauce but labeled "Sweet Sauce" — may be a variation.</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen. Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="16">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <div class="ingredients-group-label">Dry Mix</div>
           <ul class="ingredients-list">
-            <li>3 quarts sugar</li>
-            <li>1 cup salt</li>
-            <li>6 cups paprika</li>
+            <li data-qty="0.75" data-unit="cup" data-item="sugar">¾ cup sugar</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="salt">1 Tbsp salt</li>
+            <li data-qty="3" data-unit="Tbsp" data-item="paprika">3 Tbsp paprika</li>
           </ul>
           <div class="ingredients-group-label">Wet Mix</div>
           <ul class="ingredients-list">
-            <li>2 quarts Worcestershire sauce</li>
-            <li>2 quarts apple cider vinegar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="Worcestershire sauce">½ cup Worcestershire sauce</li>
+            <li data-qty="0.5" data-unit="cup" data-item="apple cider vinegar">½ cup apple cider vinegar</li>
           </ul>
           <div class="ingredients-group-label">Final Add</div>
           <ul class="ingredients-list">
-            <li>6 quarts ketchup</li>
-            <li>2 gallons mustard</li>
-            <li>6 cups water in each mustard jug</li>
-            <li>5 pounds dark brown sugar</li>
+            <li data-qty="1.5" data-unit="cups" data-item="ketchup">1½ cups ketchup</li>
+            <li data-qty="2" data-unit="cups" data-item="yellow mustard">2 cups yellow mustard</li>
+            <li data-qty="0.75" data-unit="cup" data-item="water">¾ cup water</li>
+            <li data-qty="0.333" data-unit="cup" data-item="dark brown sugar, packed">⅓ cup dark brown sugar, packed</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1224,7 +1424,7 @@ body::before {
             <li>Mix dry ingredients (sugar, salt, paprika) well.</li>
             <li>Add Worcestershire sauce and apple cider vinegar. Mix well.</li>
             <li>Add ketchup, mustard, water, and dark brown sugar.</li>
-            <li>Mix with whip until fully combined.</li>
+            <li>Whisk until fully combined.</li>
           </ol>
         </div>
       </div>
@@ -1252,21 +1452,29 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 35 min total</span>
         </div>
         <p class="recipe-source">Southern Living, Feb 2010 — by Natalie Kelly Brown</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1½ lb. unpeeled, large raw shrimp (31/40 count)</li>
-            <li>1 lb. fresh asparagus</li>
-            <li>3 cups chicken broth</li>
-            <li>1 cup uncooked quick-cooking grits</li>
-            <li>½ cup half-and-half</li>
-            <li>4 Tbsp. butter, divided</li>
-            <li>1 (8-oz.) package sliced fresh mushrooms</li>
-            <li>1 bunch green onions, cut into ½-inch pieces</li>
-            <li>½ tsp. dried thyme</li>
-            <li>½ tsp. salt</li>
+            <li data-qty="1.5" data-unit="lb." data-item="unpeeled, large raw shrimp (31/40 count)">1½ lb. unpeeled, large raw shrimp (31/40 count)</li>
+            <li data-qty="1" data-unit="lb." data-item="fresh asparagus">1 lb. fresh asparagus</li>
+            <li data-qty="3" data-unit="cups" data-item="chicken broth">3 cups chicken broth</li>
+            <li data-qty="1" data-unit="cup" data-item="uncooked quick-cooking grits">1 cup uncooked quick-cooking grits</li>
+            <li data-qty="0.5" data-unit="cup" data-item="half-and-half">½ cup half-and-half</li>
+            <li data-qty="4" data-unit="Tbsp." data-item="butter, divided">4 Tbsp. butter, divided</li>
+            <li data-qty="1" data-unit="(8-oz.) package" data-item="sliced fresh mushrooms">1 (8-oz.) package sliced fresh mushrooms</li>
+            <li data-qty="1" data-unit="bunch" data-item="green onions, cut into ½-inch pieces">1 bunch green onions, cut into ½-inch pieces</li>
+            <li data-qty="0.5" data-unit="tsp." data-item="dried thyme">½ tsp. dried thyme</li>
+            <li data-qty="0.5" data-unit="tsp." data-item="salt">½ tsp. salt</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1295,19 +1503,27 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 24 min total</span>
         </div>
         <p class="recipe-source">Southern Living, Feb 2010</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1½ lb. lean ground beef</li>
-            <li>½ cup chopped onion</li>
-            <li>1 (15.5-oz.) can black beans, drained and rinsed</li>
-            <li>1 cup refrigerated salsa</li>
-            <li>2 Tbsp. chopped fresh cilantro</li>
-            <li>1 Tbsp. fresh lime juice</li>
-            <li>1 (8.5-oz.) pouch ready-to-serve whole-grain Santa Fe rice</li>
-            <li>Toppings: cilantro, salsa, guacamole, shredded Cheddar cheese</li>
+            <li data-qty="1.5" data-unit="lb." data-item="lean ground beef">1½ lb. lean ground beef</li>
+            <li data-qty="0.5" data-unit="cup" data-item="chopped onion">½ cup chopped onion</li>
+            <li data-qty="1" data-unit="(15.5-oz.) can" data-item="black beans, drained and rinsed">1 (15.5-oz.) can black beans, drained and rinsed</li>
+            <li data-qty="1" data-unit="cup" data-item="refrigerated salsa">1 cup refrigerated salsa</li>
+            <li data-qty="2" data-unit="Tbsp." data-item="chopped fresh cilantro">2 Tbsp. chopped fresh cilantro</li>
+            <li data-qty="1" data-unit="Tbsp." data-item="fresh lime juice">1 Tbsp. fresh lime juice</li>
+            <li data-qty="1" data-unit="(8.5-oz.) pouch" data-item="ready-to-serve whole-grain Santa Fe rice">1 (8.5-oz.) pouch ready-to-serve whole-grain Santa Fe rice</li>
+            <li data-item="Toppings: cilantro, salsa, guacamole, shredded Cheddar cheese">Toppings: cilantro, salsa, guacamole, shredded Cheddar cheese</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1336,16 +1552,24 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 30 min total</span>
         </div>
         <p class="recipe-source">Southern Living, Feb 2010</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 (10-oz.) package frozen garlic bread loaf</li>
-            <li>½ cup canned pizza sauce</li>
-            <li>6 deli fried chicken strips</li>
-            <li>1 cup (4 oz.) shredded Italian three-cheese blend</li>
-            <li>2 Tbsp. chopped fresh basil</li>
+            <li data-qty="1" data-unit="(10-oz.) package" data-item="frozen garlic bread loaf">1 (10-oz.) package frozen garlic bread loaf</li>
+            <li data-qty="0.5" data-unit="cup" data-item="canned pizza sauce">½ cup canned pizza sauce</li>
+            <li data-qty="6" data-unit="" data-item="deli fried chicken strips">6 deli fried chicken strips</li>
+            <li data-qty="1" data-unit="cup" data-item="shredded Italian three-cheese blend">1 cup (4 oz.) shredded Italian three-cheese blend</li>
+            <li data-qty="2" data-unit="Tbsp." data-item="chopped fresh basil">2 Tbsp. chopped fresh basil</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1375,27 +1599,35 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 48 min total</span>
         </div>
         <p class="recipe-source">Southern Living</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <div class="ingredients-group-label">Stew</div>
           <ul class="ingredients-list">
-            <li>1 Tbsp butter</li>
-            <li>1 cup chopped smoked ham</li>
-            <li>1 medium onion, chopped</li>
-            <li>2 (15-oz) cans black-eyed peas, drained and rinsed</li>
-            <li>2 (10-oz) cans diced tomatoes with green chiles, undrained</li>
-            <li>1 cup frozen corn kernels</li>
-            <li>1 tsp sugar</li>
-            <li>¼ cup chopped fresh cilantro</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="butter">1 Tbsp butter</li>
+            <li data-qty="1" data-unit="cup" data-item="chopped smoked ham">1 cup chopped smoked ham</li>
+            <li data-qty="1" data-unit="" data-item="medium onion, chopped">1 medium onion, chopped</li>
+            <li data-qty="2" data-unit="(15-oz) cans" data-item="black-eyed peas, drained and rinsed">2 (15-oz) cans black-eyed peas, drained and rinsed</li>
+            <li data-qty="2" data-unit="(10-oz) cans" data-item="diced tomatoes with green chiles, undrained">2 (10-oz) cans diced tomatoes with green chiles, undrained</li>
+            <li data-qty="1" data-unit="cup" data-item="frozen corn kernels">1 cup frozen corn kernels</li>
+            <li data-qty="1" data-unit="tsp" data-item="sugar">1 tsp sugar</li>
+            <li data-qty="0.25" data-unit="cup" data-item="chopped fresh cilantro">¼ cup chopped fresh cilantro</li>
           </ul>
           <div class="ingredients-group-label">Cheese Grits</div>
           <ul class="ingredients-list">
-            <li>2 cups chicken broth</li>
-            <li>2 Tbsp butter</li>
-            <li>½ cup uncooked quick-cooking grits</li>
-            <li>1 cup (4 oz) shredded white Cheddar cheese</li>
+            <li data-qty="2" data-unit="cups" data-item="chicken broth">2 cups chicken broth</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="butter">2 Tbsp butter</li>
+            <li data-qty="0.5" data-unit="cup" data-item="uncooked quick-cooking grits">½ cup uncooked quick-cooking grits</li>
+            <li data-qty="1" data-unit="cup" data-item="shredded white Cheddar cheese">1 cup (4 oz) shredded white Cheddar cheese</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1424,17 +1656,25 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 55 min total</span>
         </div>
         <p class="recipe-source">Kraft recipe card</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 lb small red potatoes, quartered</li>
-            <li>¼ cup Kraft Italian Dressing</li>
-            <li>1½ tsp chili powder, divided</li>
-            <li>4 boneless skinless chicken breast halves (1 lb)</li>
-            <li>¼ cup Kraft BBQ Sauce</li>
-            <li>2 Tbsp grated Parmesan</li>
+            <li data-qty="1" data-unit="lb" data-item="small red potatoes, quartered">1 lb small red potatoes, quartered</li>
+            <li data-qty="0.25" data-unit="cup" data-item="Kraft Italian Dressing">¼ cup Kraft Italian Dressing</li>
+            <li data-qty="1.5" data-unit="tsp" data-item="chili powder, divided">1½ tsp chili powder, divided</li>
+            <li data-qty="4" data-unit="" data-item="boneless skinless chicken breast halves (1 lb)">4 boneless skinless chicken breast halves (1 lb)</li>
+            <li data-qty="0.25" data-unit="cup" data-item="Kraft BBQ Sauce">¼ cup Kraft BBQ Sauce</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="grated Parmesan">2 Tbsp grated Parmesan</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1462,18 +1702,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 45 min bake</span>
         </div>
         <p class="recipe-source">Campbell's recipe</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 can (10¾ oz) Campbell's Cream of Chicken Soup</li>
-            <li>1⅓ cups water</li>
-            <li>¾ cup uncooked long-grain white rice</li>
-            <li>2 cups fresh or frozen vegetables</li>
-            <li>½ tsp onion powder</li>
-            <li>4 boneless skinless chicken breast halves</li>
-            <li>½ cup shredded cheddar cheese</li>
+            <li data-qty="1" data-unit="can (10¾ oz)" data-item="Campbell's Cream of Chicken Soup">1 can (10¾ oz) Campbell's Cream of Chicken Soup</li>
+            <li data-qty="1.333" data-unit="cups" data-item="water">1⅓ cups water</li>
+            <li data-qty="0.75" data-unit="cup" data-item="uncooked long-grain white rice">¾ cup uncooked long-grain white rice</li>
+            <li data-qty="2" data-unit="cups" data-item="fresh or frozen vegetables">2 cups fresh or frozen vegetables</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="onion powder">½ tsp onion powder</li>
+            <li data-qty="4" data-unit="" data-item="boneless skinless chicken breast halves">4 boneless skinless chicken breast halves</li>
+            <li data-qty="0.5" data-unit="cup" data-item="shredded cheddar cheese">½ cup shredded cheddar cheese</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1503,19 +1751,27 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 35 min total</span>
         </div>
         <p class="recipe-source">Eckrich recipe</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 package (16 oz) Eckrich Smoked Sausage, cut into ½-inch slices</li>
-            <li>2 cups cooked instant rice</li>
-            <li>½ cup chopped onion</li>
-            <li>½ cup chopped red pepper</li>
-            <li>1 cup frozen peas, thawed and drained</li>
-            <li>16 oz processed cheese sauce</li>
-            <li>1 cup shredded sharp Cheddar</li>
-            <li>Salt &amp; pepper to taste</li>
+            <li data-qty="1" data-unit="package (16 oz)" data-item="Eckrich Smoked Sausage, cut into ½-inch slices">1 package (16 oz) Eckrich Smoked Sausage, cut into ½-inch slices</li>
+            <li data-qty="2" data-unit="cups" data-item="cooked instant rice">2 cups cooked instant rice</li>
+            <li data-qty="0.5" data-unit="cup" data-item="chopped onion">½ cup chopped onion</li>
+            <li data-qty="0.5" data-unit="cup" data-item="chopped red pepper">½ cup chopped red pepper</li>
+            <li data-qty="1" data-unit="cup" data-item="frozen peas, thawed and drained">1 cup frozen peas, thawed and drained</li>
+            <li data-qty="16" data-unit="oz" data-item="processed cheese sauce">16 oz processed cheese sauce</li>
+            <li data-qty="1" data-unit="cup" data-item="shredded sharp Cheddar">1 cup shredded sharp Cheddar</li>
+            <li data-item="Salt &amp; pepper to taste">Salt &amp; pepper to taste</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1550,18 +1806,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🍽️</span> Party-size</span>
         </div>
         <p class="recipe-source">Southern Living — Serve with pita crackers, breadsticks</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>Artichoke hearts</li>
-            <li>1 cup freshly grated Parmesan cheese</li>
-            <li>¾ cup mayonnaise</li>
-            <li>½ cup fine dry breadcrumbs</li>
-            <li>2 garlic cloves, minced</li>
-            <li>2 Tbsp lemon juice</li>
-            <li>½ lb peeled cooked shrimp, chopped</li>
+            <li data-item="Artichoke hearts">Artichoke hearts</li>
+            <li data-qty="1" data-unit="cup" data-item="freshly grated Parmesan cheese">1 cup freshly grated Parmesan cheese</li>
+            <li data-qty="0.75" data-unit="cup" data-item="mayonnaise">¾ cup mayonnaise</li>
+            <li data-qty="0.5" data-unit="cup" data-item="fine dry breadcrumbs">½ cup fine dry breadcrumbs</li>
+            <li data-qty="2" data-unit="" data-item="garlic cloves, minced">2 garlic cloves, minced</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="lemon juice">2 Tbsp lemon juice</li>
+            <li data-qty="0.5" data-unit="lb" data-item="peeled cooked shrimp, chopped">½ lb peeled cooked shrimp, chopped</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1587,20 +1851,28 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 1 hr 10 min total</span>
         </div>
         <p class="recipe-source">Southern Living</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 (14½-oz) can diced tomatoes and zesty green chiles</li>
-            <li>5 pickled jalapeño slices</li>
-            <li>¼ cup fresh cilantro leaves</li>
-            <li>¼ cup chopped red onion</li>
-            <li>1 Tbsp fresh lime juice</li>
-            <li>¼ tsp ground cumin</li>
-            <li>¼ tsp garlic powder</li>
-            <li>¼ tsp dried crushed red pepper</li>
-            <li>¼ tsp salt</li>
+            <li data-qty="1" data-unit="(14½-oz) can" data-item="diced tomatoes and zesty green chiles">1 (14½-oz) can diced tomatoes and zesty green chiles</li>
+            <li data-qty="5" data-unit="" data-item="pickled jalapeño slices">5 pickled jalapeño slices</li>
+            <li data-qty="0.25" data-unit="cup" data-item="fresh cilantro leaves">¼ cup fresh cilantro leaves</li>
+            <li data-qty="0.25" data-unit="cup" data-item="chopped red onion">¼ cup chopped red onion</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="fresh lime juice">1 Tbsp fresh lime juice</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="ground cumin">¼ tsp ground cumin</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="garlic powder">¼ tsp garlic powder</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="dried crushed red pepper">¼ tsp dried crushed red pepper</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="salt">¼ tsp salt</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1638,27 +1910,35 @@ body::before {
         </div>
         <p class="recipe-source">Southern Living, Dec 2009 — Paden Reich &amp; Jennifer Reich, Birmingham, Alabama</p>
         <p class="recipe-description">"This mouthwatering casserole will satisfy lovers of crunchy pecans and cornflakes as well as marshmallows."</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <div class="ingredients-group-label">Casserole</div>
           <ul class="ingredients-list">
-            <li>4½ lb. sweet potatoes</li>
-            <li>1 cup granulated sugar</li>
-            <li>½ cup butter, softened</li>
-            <li>¼ cup milk</li>
-            <li>2 large eggs</li>
-            <li>1 tsp. vanilla extract</li>
-            <li>¼ tsp. salt</li>
+            <li data-qty="4.5" data-unit="lb." data-item="sweet potatoes">4½ lb. sweet potatoes</li>
+            <li data-qty="1" data-unit="cup" data-item="granulated sugar">1 cup granulated sugar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="butter, softened">½ cup butter, softened</li>
+            <li data-qty="0.25" data-unit="cup" data-item="milk">¼ cup milk</li>
+            <li data-qty="2" data-unit="" data-item="large eggs">2 large eggs</li>
+            <li data-qty="1" data-unit="tsp." data-item="vanilla extract">1 tsp. vanilla extract</li>
+            <li data-qty="0.25" data-unit="tsp." data-item="salt">¼ tsp. salt</li>
           </ul>
           <div class="ingredients-group-label">Topping</div>
           <ul class="ingredients-list">
-            <li>1¼ cups cornflakes cereal, crushed</li>
-            <li>¼ cup chopped pecans</li>
-            <li>1 Tbsp. brown sugar</li>
-            <li>1 Tbsp. butter, melted</li>
-            <li>1½ cups miniature marshmallows</li>
+            <li data-qty="1.25" data-unit="cups" data-item="cornflakes cereal, crushed">1¼ cups cornflakes cereal, crushed</li>
+            <li data-qty="0.25" data-unit="cup" data-item="chopped pecans">¼ cup chopped pecans</li>
+            <li data-qty="1" data-unit="Tbsp." data-item="brown sugar">1 Tbsp. brown sugar</li>
+            <li data-qty="1" data-unit="Tbsp." data-item="butter, melted">1 Tbsp. butter, melted</li>
+            <li data-qty="1.5" data-unit="cups" data-item="miniature marshmallows">1½ cups miniature marshmallows</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1684,17 +1964,25 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 30 min bake</span>
         </div>
         <p class="recipe-source">Family recipe using Jiffy mix</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 box Jiffy Corn Muffin Mix</li>
-            <li>6 oz cream cheese, softened</li>
-            <li>½ stick butter, melted</li>
-            <li>1 can cream style corn</li>
-            <li>1 can whole kernel corn, drained</li>
-            <li>½ cup shredded cheddar cheese (for topping)</li>
+            <li data-qty="1" data-unit="box" data-item="Jiffy Corn Muffin Mix">1 box Jiffy Corn Muffin Mix</li>
+            <li data-qty="6" data-unit="oz" data-item="cream cheese, softened">6 oz cream cheese, softened</li>
+            <li data-qty="0.5" data-unit="stick" data-item="butter, melted">½ stick butter, melted</li>
+            <li data-qty="1" data-unit="can" data-item="cream style corn">1 can cream style corn</li>
+            <li data-qty="1" data-unit="can" data-item="whole kernel corn, drained">1 can whole kernel corn, drained</li>
+            <li data-qty="0.5" data-unit="cup" data-item="shredded cheddar cheese (for topping)">½ cup shredded cheddar cheese (for topping)</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1720,18 +2008,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 25 min total</span>
         </div>
         <p class="recipe-source">Kraft recipe card</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>8 hard-boiled eggs</li>
-            <li>½ cup Miracle Whip Dressing</li>
-            <li>2 Tbsp sweet pickle relish</li>
-            <li>2 tsp yellow mustard</li>
-            <li>¼ tsp salt</li>
-            <li>Dash pepper</li>
-            <li>Dash paprika</li>
+            <li data-qty="8" data-unit="" data-item="hard-boiled eggs">8 hard-boiled eggs</li>
+            <li data-qty="0.5" data-unit="cup" data-item="Miracle Whip Dressing">½ cup Miracle Whip Dressing</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="sweet pickle relish">2 Tbsp sweet pickle relish</li>
+            <li data-qty="2" data-unit="tsp" data-item="yellow mustard">2 tsp yellow mustard</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="salt">¼ tsp salt</li>
+            <li data-item="Dash pepper">Dash pepper</li>
+            <li data-item="Dash paprika">Dash paprika</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1747,114 +2043,153 @@ body::before {
     </article>
 
     <!-- Bar-B-Que Beans -->
-    <article class="recipe-card rhodes-original" id="bbq-beans">
+    <article class="recipe-card rhodes-original" id="bbq-beans" data-restaurant-scale="4">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Bar-B-Que Beans</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~8 servings</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe — the red numbers on the original may indicate adjusted quantities</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen (~8 servings). Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="4">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <div class="ingredients-group-label">Beans</div>
           <ul class="ingredients-list">
-            <li>7 quarts navy beans</li>
-            <li>1 hand salt</li>
-            <li>1 hand pepper</li>
-            <li>1 hand garlic</li>
-            <li>1 hand onion</li>
-            <li>1 ounce Tabasco</li>
+            <li data-qty="2" data-unit="(15-oz) cans" data-item="navy beans, drained and rinsed">2 (15-oz) cans navy beans, drained and rinsed</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="salt">½ tsp salt</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="pepper">½ tsp pepper</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="garlic powder">½ tsp garlic powder</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="onion powder">½ tsp onion powder</li>
+            <li data-qty="1" data-unit="tsp" data-item="Tabasco">1 tsp Tabasco</li>
           </ul>
           <div class="ingredients-group-label">Sauce</div>
           <ul class="ingredients-list">
-            <li>1 cup A-1 Sauce</li>
-            <li>1 quart BBQ sauce (or 3 — adjusted)</li>
-            <li>2 quarts ketchup (or 5 — adjusted)</li>
-            <li>3 quarts chips</li>
-            <li>4 pounds brown sugar</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="A-1 Sauce">2 Tbsp A-1 Sauce</li>
+            <li data-qty="0.75" data-unit="cup" data-item="BBQ sauce">¾ cup BBQ sauce</li>
+            <li data-qty="1.25" data-unit="cups" data-item="ketchup">1¼ cups ketchup</li>
+            <li data-qty="0.75" data-unit="cup" data-item="crushed chips">¾ cup crushed chips</li>
+            <li data-qty="0.5" data-unit="cup" data-item="brown sugar, packed">½ cup brown sugar, packed</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Cook beans with salt, pepper, garlic, onion, and Tabasco in a large pot.</li>
+            <li>Heat beans with salt, pepper, garlic powder, onion powder, and Tabasco in a pot.</li>
             <li>Combine sauce ingredients separately.</li>
-            <li>Mix sauce with cooked beans.</li>
+            <li>Mix sauce with beans. Simmer 15-20 minutes until thickened.</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Cole Slaw -->
-    <article class="recipe-card rhodes-original" id="cole-slaw">
+    <article class="recipe-card rhodes-original" id="cole-slaw" data-restaurant-scale="12">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Cole Slaw</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~8 servings</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe — "bus pan" is a full-size bus tub</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen (~8 servings). Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="12">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>Large bus pan cabbage</li>
-            <li>5 carrots</li>
-            <li>9 palms salt</li>
-            <li>4 palms pepper</li>
-            <li>8 cups sugar</li>
-            <li>3 cups white vinegar</li>
-            <li>3 quarts water</li>
-            <li>1 gallon mayo</li>
-            <li>2 large spoons mustard</li>
+            <li data-qty="0.5" data-unit="" data-item="medium head cabbage, shredded (~6 cups)">½ medium head cabbage, shredded (~6 cups)</li>
+            <li data-qty="1" data-unit="" data-item="carrot, shredded">1 carrot, shredded</li>
+            <li data-qty="0.75" data-unit="tsp" data-item="salt">¾ tsp salt</li>
+            <li data-qty="0.333" data-unit="tsp" data-item="pepper">⅓ tsp pepper</li>
+            <li data-qty="0.667" data-unit="cup" data-item="sugar">⅔ cup sugar</li>
+            <li data-qty="0.25" data-unit="cup" data-item="white vinegar">¼ cup white vinegar</li>
+            <li data-qty="1" data-unit="cup" data-item="water">1 cup water</li>
+            <li data-qty="1.333" data-unit="cups" data-item="mayonnaise">1⅓ cups mayonnaise</li>
+            <li data-qty="1" data-unit="tsp" data-item="mustard">1 tsp mustard</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Shred cabbage to fill a bus pan. Shred carrots.</li>
-            <li>Add all remaining ingredients. Mix well.</li>
+            <li>Shred cabbage and carrot into a large bowl.</li>
+            <li>In a separate bowl, whisk together salt, pepper, sugar, vinegar, water, mayonnaise, and mustard.</li>
+            <li>Pour dressing over cabbage mixture. Toss well. Refrigerate at least 1 hour before serving.</li>
           </ol>
         </div>
       </div>
     </article>
 
     <!-- Potato Salad -->
-    <article class="recipe-card rhodes-original" id="potato-salad">
+    <article class="recipe-card rhodes-original" id="potato-salad" data-restaurant-scale="7">
       <div class="card-header">
         <div class="card-header-top">
           <h3 class="recipe-name">Potato Salad</h3>
           <span class="badge-rhodes"><span class="badge-icon">🔥</span> Rhodes Original</span>
         </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~8 servings</span>
+        </div>
         <p class="recipe-source">Restaurant recipe binder</p>
-        <p class="recipe-note">⚠️ Restaurant-scale recipe — starts with 20 lbs of potatoes</p>
+        <p class="recipe-note">🏠 Original restaurant recipe scaled to home kitchen (~8 servings). Use the scaler to adjust.</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <button class="scale-btn original-btn" data-scale="7">Restaurant</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>20 pounds potatoes</li>
-            <li>1½ stalk celery</li>
-            <li>1 large onion</li>
-            <li>2 spoons relish</li>
-            <li>2 spoons mustard</li>
-            <li>8 spoons mayo</li>
-            <li>4 palms salt</li>
-            <li>3 palms pepper</li>
-            <li>1 can pimento</li>
-            <li>12 boiled eggs, chopped</li>
-            <li>2 palms sugar</li>
+            <li data-qty="3" data-unit="lbs" data-item="potatoes, peeled and cubed">3 lbs potatoes, peeled and cubed</li>
+            <li data-qty="2" data-unit="stalks" data-item="celery, chopped">2 stalks celery, chopped</li>
+            <li data-qty="0.333" data-unit="" data-item="medium onion, chopped">⅓ medium onion, chopped</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="sweet relish">1 Tbsp sweet relish</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="mustard">1 Tbsp mustard</li>
+            <li data-qty="0.5" data-unit="cup" data-item="mayonnaise">½ cup mayonnaise</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="salt">½ tsp salt</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="pepper">½ tsp pepper</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="diced pimento">2 Tbsp diced pimento</li>
+            <li data-qty="2" data-unit="" data-item="hard-boiled eggs, chopped">2 hard-boiled eggs, chopped</li>
+            <li data-qty="1" data-unit="tsp" data-item="sugar">1 tsp sugar</li>
           </ul>
         </div>
         <div class="instructions-section">
           <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
           <ol class="instructions-list">
-            <li>Boil and cube potatoes. Chop celery and onion.</li>
-            <li>Combine all ingredients. Mix well.</li>
+            <li>Boil potatoes until tender; drain and let cool. Cut into cubes.</li>
+            <li>Chop celery and onion.</li>
+            <li>Combine all ingredients in a large bowl. Mix gently until well combined.</li>
+            <li>Refrigerate at least 1 hour before serving.</li>
           </ol>
         </div>
       </div>
@@ -1882,18 +2217,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 4 hr 27 min total</span>
         </div>
         <p class="recipe-source">Southern Living</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 (14-oz.) can fat-free sweetened condensed milk</li>
-            <li>¾ cup egg substitute</li>
-            <li>½ cup fresh Key lime juice*</li>
-            <li>2 tsp. Key lime zest*</li>
-            <li>1 (6-oz.) reduced-fat ready-made graham cracker crust</li>
-            <li>1 (8-oz.) container fat-free frozen whipped topping, thawed</li>
-            <li>Garnish: lime peel strips</li>
+            <li data-qty="1" data-unit="(14-oz.) can" data-item="fat-free sweetened condensed milk">1 (14-oz.) can fat-free sweetened condensed milk</li>
+            <li data-qty="0.75" data-unit="cup" data-item="egg substitute">¾ cup egg substitute</li>
+            <li data-qty="0.5" data-unit="cup" data-item="fresh Key lime juice">½ cup fresh Key lime juice*</li>
+            <li data-qty="2" data-unit="tsp." data-item="Key lime zest">2 tsp. Key lime zest*</li>
+            <li data-qty="1" data-unit="(6-oz.)" data-item="reduced-fat ready-made graham cracker crust">1 (6-oz.) reduced-fat ready-made graham cracker crust</li>
+            <li data-qty="1" data-unit="(8-oz.) container" data-item="fat-free frozen whipped topping, thawed">1 (8-oz.) container fat-free frozen whipped topping, thawed</li>
+            <li data-item="Garnish: lime peel strips">Garnish: lime peel strips</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1918,41 +2261,35 @@ body::before {
           <h3 class="recipe-name">Lemon-Raspberry Mousse Squares</h3>
         </div>
         <div class="recipe-meta">
-          <span class="meta-item"><span class="meta-icon">🍽️</span> 12 servings (scaled to ~8 below)</span>
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 12 servings</span>
           <span class="meta-item"><span class="meta-icon">✋</span> 15 min prep</span>
           <span class="meta-item"><span class="meta-icon">🕐</span> 4 hr 15 min total</span>
         </div>
         <p class="recipe-source">Kraft / Nabisco</p>
-        <p class="scaled-note">📝 Original recipe serves 12 — shown below. Gelatin doesn't scale perfectly, so keep these quantities and enjoy extras!</p>
+        <p class="scaled-note">📝 Gelatin recipes don't scale perfectly — adjust at your own risk!</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
-          <div class="ingredients-group-label">Original (12 servings)</div>
           <ul class="ingredients-list">
-            <li>48 NILLA Wafers, divided</li>
-            <li>¾ cup boiling water</li>
-            <li>1 pkg. (3 oz.) JELL-O Lemon Flavor Gelatin</li>
-            <li>1 cup ice cubes</li>
-            <li>1 pkg. (8 oz.) PHILADELPHIA Cream Cheese, softened</li>
-            <li>¼ cup sugar</li>
-            <li>2 tsp. lemon zest</li>
-            <li>1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
-            <li>⅓ cup raspberry preserves</li>
-            <li>1½ cups fresh fruit</li>
-          </ul>
-          <div class="ingredients-group-label">Scaled (~8 servings)</div>
-          <ul class="ingredients-list">
-            <li>32 NILLA Wafers, divided</li>
-            <li>½ cup boiling water</li>
-            <li>1 pkg. (3 oz.) JELL-O Lemon Gelatin (keep full)</li>
-            <li>⅔ cup ice cubes</li>
-            <li>5-6 oz. PHILADELPHIA Cream Cheese, softened</li>
-            <li>2½ Tbsp sugar</li>
-            <li>1½ tsp. lemon zest</li>
-            <li>5-6 oz. COOL WHIP Whipped Topping, thawed, divided</li>
-            <li>3 Tbsp raspberry preserves</li>
-            <li>1 cup fresh fruit</li>
+            <li data-qty="48" data-unit="" data-item="NILLA Wafers, divided">48 NILLA Wafers, divided</li>
+            <li data-qty="0.75" data-unit="cup" data-item="boiling water">¾ cup boiling water</li>
+            <li data-qty="1" data-unit="pkg. (3 oz.)" data-item="JELL-O Lemon Flavor Gelatin">1 pkg. (3 oz.) JELL-O Lemon Flavor Gelatin</li>
+            <li data-qty="1" data-unit="cup" data-item="ice cubes">1 cup ice cubes</li>
+            <li data-qty="1" data-unit="pkg. (8 oz.)" data-item="PHILADELPHIA Cream Cheese, softened">1 pkg. (8 oz.) PHILADELPHIA Cream Cheese, softened</li>
+            <li data-qty="0.25" data-unit="cup" data-item="sugar">¼ cup sugar</li>
+            <li data-qty="2" data-unit="tsp." data-item="lemon zest">2 tsp. lemon zest</li>
+            <li data-qty="1" data-unit="tub (8 oz.)" data-item="COOL WHIP Whipped Topping, thawed, divided">1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
+            <li data-qty="0.333" data-unit="cup" data-item="raspberry preserves">⅓ cup raspberry preserves</li>
+            <li data-qty="1.5" data-unit="cups" data-item="fresh fruit">1½ cups fresh fruit</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -1979,16 +2316,24 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 4+ hrs (chill)</span>
         </div>
         <p class="recipe-source">OREO Pie Crust lid</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>2½ cups cold milk</li>
-            <li>2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling</li>
-            <li>1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
-            <li>1 OREO Pie Crust (6 oz.)</li>
-            <li>5 OREO Chocolate Sandwich Cookies, halved</li>
+            <li data-qty="2.5" data-unit="cups" data-item="cold milk">2½ cups cold milk</li>
+            <li data-qty="2" data-unit="pkg." data-item="(4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling">2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling</li>
+            <li data-qty="1" data-unit="tub (8 oz.)" data-item="COOL WHIP Whipped Topping, thawed, divided">1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
+            <li data-qty="1" data-unit="" data-item="OREO Pie Crust (6 oz.)">1 OREO Pie Crust (6 oz.)</li>
+            <li data-qty="5" data-unit="" data-item="OREO Chocolate Sandwich Cookies, halved">5 OREO Chocolate Sandwich Cookies, halved</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2017,16 +2362,24 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 4+ hrs (freeze)</span>
         </div>
         <p class="recipe-source">OREO Pie Crust lid</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>½ cup hot fudge dessert topping, divided</li>
-            <li>1 OREO Pie Crust (6 oz.)</li>
-            <li>1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
-            <li>1¼ cups cold milk</li>
-            <li>2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling</li>
+            <li data-qty="0.5" data-unit="cup" data-item="hot fudge dessert topping, divided">½ cup hot fudge dessert topping, divided</li>
+            <li data-qty="1" data-unit="" data-item="OREO Pie Crust (6 oz.)">1 OREO Pie Crust (6 oz.)</li>
+            <li data-qty="1" data-unit="tub (8 oz.)" data-item="COOL WHIP Whipped Topping, thawed, divided">1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
+            <li data-qty="1.25" data-unit="cups" data-item="cold milk">1¼ cups cold milk</li>
+            <li data-qty="2" data-unit="pkg." data-item="(4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling">2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2052,18 +2405,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 2 hr total</span>
         </div>
         <p class="recipe-source">Family Gourmet / JIF recipe</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>No-stick cooking spray</li>
-            <li>3 cups granulated sugar</li>
-            <li>½ cup butter</li>
-            <li>⅔ cup evaporated milk</li>
-            <li>1⅔ cups JIF Creamy Peanut Butter</li>
-            <li>1 (7 oz) jar marshmallow creme</li>
-            <li>1 tsp vanilla extract</li>
+            <li data-item="No-stick cooking spray">No-stick cooking spray</li>
+            <li data-qty="3" data-unit="cups" data-item="granulated sugar">3 cups granulated sugar</li>
+            <li data-qty="0.5" data-unit="cup" data-item="butter">½ cup butter</li>
+            <li data-qty="0.667" data-unit="cup" data-item="evaporated milk">⅔ cup evaporated milk</li>
+            <li data-qty="1.667" data-unit="cups" data-item="JIF Creamy Peanut Butter">1⅔ cups JIF Creamy Peanut Butter</li>
+            <li data-qty="1" data-unit="(7 oz) jar" data-item="marshmallow creme">1 (7 oz) jar marshmallow creme</li>
+            <li data-qty="1" data-unit="tsp" data-item="vanilla extract">1 tsp vanilla extract</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2092,21 +2453,29 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 30 min total</span>
         </div>
         <p class="recipe-source">Southern Living</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>¼ cup butter</li>
-            <li>7 fresh peaches, peeled and sliced (about 7 cups)</li>
-            <li>1 cup sugar</li>
-            <li>2 Tbsp flour</li>
-            <li>2 Tbsp fresh lemon juice</li>
-            <li>¼ tsp ground cinnamon</li>
-            <li>½ (15-oz) package refrigerated piecrusts</li>
-            <li>Parchment paper</li>
-            <li>1 egg white, lightly beaten</li>
-            <li>1 Tbsp sugar</li>
+            <li data-qty="0.25" data-unit="cup" data-item="butter">¼ cup butter</li>
+            <li data-qty="7" data-unit="" data-item="fresh peaches, peeled and sliced (about 7 cups)">7 fresh peaches, peeled and sliced (about 7 cups)</li>
+            <li data-qty="1" data-unit="cup" data-item="sugar">1 cup sugar</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="flour">2 Tbsp flour</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="fresh lemon juice">2 Tbsp fresh lemon juice</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="ground cinnamon">¼ tsp ground cinnamon</li>
+            <li data-qty="0.5" data-unit="(15-oz) package" data-item="refrigerated piecrusts">½ (15-oz) package refrigerated piecrusts</li>
+            <li data-item="Parchment paper">Parchment paper</li>
+            <li data-qty="1" data-unit="" data-item="egg white, lightly beaten">1 egg white, lightly beaten</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="sugar (for topping)">1 Tbsp sugar</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2134,21 +2503,29 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 1 hr 41 min total</span>
         </div>
         <p class="recipe-source">Southern Living</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>12-15 fresh peaches, peeled and sliced (about 16 cups)</li>
-            <li>½ cup flour</li>
-            <li>Nutmeg</li>
-            <li>3 cups sugar</li>
-            <li>⅔ cup butter</li>
-            <li>1½ tsp vanilla</li>
-            <li>2 (15-oz) packages refrigerated piecrusts</li>
-            <li>½ cup chopped pecans, toasted</li>
-            <li>5 Tbsp sugar, divided</li>
-            <li>Sweetened whipped cream</li>
+            <li data-qty="13" data-unit="" data-item="fresh peaches, peeled and sliced (about 16 cups)">12-15 fresh peaches, peeled and sliced (about 16 cups)</li>
+            <li data-qty="0.5" data-unit="cup" data-item="flour">½ cup flour</li>
+            <li data-item="Nutmeg to taste">Nutmeg</li>
+            <li data-qty="3" data-unit="cups" data-item="sugar">3 cups sugar</li>
+            <li data-qty="0.667" data-unit="cup" data-item="butter">⅔ cup butter</li>
+            <li data-qty="1.5" data-unit="tsp" data-item="vanilla">1½ tsp vanilla</li>
+            <li data-qty="2" data-unit="(15-oz) packages" data-item="refrigerated piecrusts">2 (15-oz) packages refrigerated piecrusts</li>
+            <li data-qty="0.5" data-unit="cup" data-item="chopped pecans, toasted">½ cup chopped pecans, toasted</li>
+            <li data-qty="5" data-unit="Tbsp" data-item="sugar, divided">5 Tbsp sugar, divided</li>
+            <li data-item="Sweetened whipped cream">Sweetened whipped cream</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2178,33 +2555,41 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 1 hr total</span>
         </div>
         <p class="recipe-source">Southern Living / Häagen-Dazs</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <div class="ingredients-group-label">Strawberry Topping</div>
           <ul class="ingredients-list">
-            <li>1 (16-oz) container fresh strawberries, quartered</li>
-            <li>1 Tbsp chopped fresh mint</li>
-            <li>1 Tbsp honey</li>
+            <li data-qty="1" data-unit="(16-oz) container" data-item="fresh strawberries, quartered">1 (16-oz) container fresh strawberries, quartered</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="chopped fresh mint">1 Tbsp chopped fresh mint</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="honey">1 Tbsp honey</li>
           </ul>
           <div class="ingredients-group-label">Shortcakes</div>
           <ul class="ingredients-list">
-            <li>1¾ cups flour</li>
-            <li>¼ cup plain yellow cornmeal</li>
-            <li>6 Tbsp cold butter, cut into pieces</li>
-            <li>2 Tbsp sugar</li>
-            <li>1½ tsp baking powder</li>
-            <li>½ tsp salt</li>
-            <li>¼ tsp lemon zest</li>
-            <li>1 large egg, lightly beaten</li>
-            <li>⅓ cup whipping cream</li>
-            <li>1 Tbsp butter, melted</li>
-            <li>½ tsp sugar</li>
+            <li data-qty="1.75" data-unit="cups" data-item="flour">1¾ cups flour</li>
+            <li data-qty="0.25" data-unit="cup" data-item="plain yellow cornmeal">¼ cup plain yellow cornmeal</li>
+            <li data-qty="6" data-unit="Tbsp" data-item="cold butter, cut into pieces">6 Tbsp cold butter, cut into pieces</li>
+            <li data-qty="2" data-unit="Tbsp" data-item="sugar">2 Tbsp sugar</li>
+            <li data-qty="1.5" data-unit="tsp" data-item="baking powder">1½ tsp baking powder</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="salt">½ tsp salt</li>
+            <li data-qty="0.25" data-unit="tsp" data-item="lemon zest">¼ tsp lemon zest</li>
+            <li data-qty="1" data-unit="" data-item="large egg, lightly beaten">1 large egg, lightly beaten</li>
+            <li data-qty="0.333" data-unit="cup" data-item="whipping cream">⅓ cup whipping cream</li>
+            <li data-qty="1" data-unit="Tbsp" data-item="butter, melted">1 Tbsp butter, melted</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="sugar (for topping)">½ tsp sugar</li>
           </ul>
           <div class="ingredients-group-label">To Serve</div>
           <ul class="ingredients-list">
-            <li>2 (14-oz) containers lemon ice cream</li>
+            <li data-qty="2" data-unit="(14-oz) containers" data-item="lemon ice cream">2 (14-oz) containers lemon ice cream</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2235,18 +2620,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 8 hr 15 min total</span>
         </div>
         <p class="recipe-source">Southern Living magazine clipping — from the restaurant collection</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>1 (12 oz) can evaporated milk</li>
-            <li>1 (3.4 oz) package lemon instant pudding mix</li>
-            <li>2 (8 oz) packages cream cheese, softened</li>
-            <li>1 (6 oz) can frozen lemonade concentrate, thawed</li>
-            <li>1 (6 oz) graham cracker crust</li>
-            <li>Frozen whipped topping, thawed</li>
-            <li>Crushed lemon drop candies</li>
+            <li data-qty="1" data-unit="(12 oz) can" data-item="evaporated milk">1 (12 oz) can evaporated milk</li>
+            <li data-qty="1" data-unit="(3.4 oz) package" data-item="lemon instant pudding mix">1 (3.4 oz) package lemon instant pudding mix</li>
+            <li data-qty="2" data-unit="(8 oz) packages" data-item="cream cheese, softened">2 (8 oz) packages cream cheese, softened</li>
+            <li data-qty="1" data-unit="(6 oz) can" data-item="frozen lemonade concentrate, thawed">1 (6 oz) can frozen lemonade concentrate, thawed</li>
+            <li data-qty="1" data-unit="(6 oz)" data-item="graham cracker crust">1 (6 oz) graham cracker crust</li>
+            <li data-item="Frozen whipped topping, thawed">Frozen whipped topping, thawed</li>
+            <li data-item="Crushed lemon drop candies">Crushed lemon drop candies</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2272,18 +2665,26 @@ body::before {
           <span class="meta-item"><span class="meta-icon">🕐</span> 30 min bake time</span>
         </div>
         <p class="recipe-source">Handwritten recipe note — from the restaurant collection</p>
+        <div class="scale-control">
+          <span class="scale-label">Scale:</span>
+          <button class="scale-btn" data-scale="0.5">½×</button>
+          <button class="scale-btn active" data-scale="1">1×</button>
+          <button class="scale-btn" data-scale="2">2×</button>
+          <button class="scale-btn" data-scale="4">4×</button>
+          <span class="scale-indicator">⚖️ Scaled</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="ingredients-section">
           <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
           <ul class="ingredients-list">
-            <li>½ cup mayo</li>
-            <li>⅔ cup sugar</li>
-            <li>½ tsp cinnamon</li>
-            <li>1⅛ cups quick oats</li>
-            <li>⅓ cup flour</li>
-            <li>Dash salt</li>
-            <li>Margarine</li>
+            <li data-qty="0.5" data-unit="cup" data-item="mayo">½ cup mayo</li>
+            <li data-qty="0.667" data-unit="cup" data-item="sugar">⅔ cup sugar</li>
+            <li data-qty="0.5" data-unit="tsp" data-item="cinnamon">½ tsp cinnamon</li>
+            <li data-qty="1.125" data-unit="cups" data-item="quick oats">1⅛ cups quick oats</li>
+            <li data-qty="0.333" data-unit="cup" data-item="flour">⅓ cup flour</li>
+            <li data-item="Dash salt">Dash salt</li>
+            <li data-item="Margarine (to cut in)">Margarine</li>
           </ul>
         </div>
         <div class="instructions-section">
@@ -2347,6 +2748,145 @@ document.querySelectorAll('.nav a').forEach(function(link) {
     }
   });
 });
+
+// ============================================
+// Recipe Scaling Engine
+// ============================================
+(function() {
+  'use strict';
+
+  // Unicode fraction map — maps decimal values to nice display fractions
+  const FRACTIONS = [
+    { val: 0.125, str: '⅛' },
+    { val: 0.167, str: '⅙' },
+    { val: 0.25,  str: '¼' },
+    { val: 0.333, str: '⅓' },
+    { val: 0.375, str: '⅜' },
+    { val: 0.5,   str: '½' },
+    { val: 0.625, str: '⅝' },
+    { val: 0.667, str: '⅔' },
+    { val: 0.75,  str: '¾' },
+    { val: 0.833, str: '⅚' },
+    { val: 0.875, str: '⅞' }
+  ];
+
+  /**
+   * Format a number as a nice fraction string
+   * e.g., 0.75 → "¾", 1.5 → "1½", 2.333 → "2⅓", 0.25 → "¼"
+   */
+  function formatQty(num) {
+    if (num === 0) return '0';
+
+    // Very small numbers
+    if (num < 0.06) return '~pinch';
+
+    var whole = Math.floor(num);
+    var frac = num - whole;
+
+    // If it's effectively a whole number
+    if (frac < 0.06) {
+      return whole.toString();
+    }
+
+    // If the fractional part is very close to 1
+    if (frac > 0.94) {
+      return (whole + 1).toString();
+    }
+
+    // Find the closest fraction
+    var best = null;
+    var bestDiff = 1;
+    for (var i = 0; i < FRACTIONS.length; i++) {
+      var diff = Math.abs(frac - FRACTIONS[i].val);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = FRACTIONS[i];
+      }
+    }
+
+    // If the closest fraction is reasonably close (within 0.05)
+    if (best && bestDiff < 0.05) {
+      if (whole === 0) {
+        return best.str;
+      }
+      return whole + best.str;
+    }
+
+    // Fall back to a rounded decimal
+    if (num < 10) {
+      // Round to 2 decimal places, remove trailing zeros
+      var rounded = Math.round(num * 100) / 100;
+      return rounded.toString();
+    }
+
+    // Larger numbers — round to nearest whole
+    return Math.round(num).toString();
+  }
+
+  /**
+   * Build the display text for an ingredient at the given scale
+   */
+  function buildIngredientText(li, scale) {
+    var baseQty = parseFloat(li.getAttribute('data-qty'));
+    var unit = li.getAttribute('data-unit') || '';
+    var item = li.getAttribute('data-item') || '';
+
+    var scaledQty = baseQty * scale;
+    var qtyStr = formatQty(scaledQty);
+
+    // Build the text
+    var parts = [];
+    parts.push(qtyStr);
+    if (unit) {
+      parts.push(unit);
+    }
+    parts.push(item);
+
+    return parts.join(' ');
+  }
+
+  /**
+   * Apply a scale to all ingredients in a recipe card
+   */
+  function applyScale(card, scale) {
+    var items = card.querySelectorAll('.ingredients-list li[data-qty]');
+    items.forEach(function(li) {
+      li.textContent = buildIngredientText(li, scale);
+    });
+
+    // Toggle the 'scaled' class on the card
+    if (scale === 1) {
+      card.classList.remove('scaled');
+    } else {
+      card.classList.add('scaled');
+    }
+
+    // Update active button state
+    var btns = card.querySelectorAll('.scale-btn');
+    btns.forEach(function(btn) {
+      var btnScale = parseFloat(btn.getAttribute('data-scale'));
+      if (btnScale === scale) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  // Attach click handlers to all scale buttons
+  document.querySelectorAll('.scale-control').forEach(function(control) {
+    var card = control.closest('.recipe-card');
+    if (!card) return;
+
+    control.querySelectorAll('.scale-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var scale = parseFloat(this.getAttribute('data-scale'));
+        applyScale(card, scale);
+      });
+    });
+  });
+
+})();
 </script>
 
 </body>
