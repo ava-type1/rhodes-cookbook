@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhodes Real Pit BBQ — Family Cookbook</title>
+<style>
+/* ============================================
+   Rhodes Real Pit BBQ — Family Cookbook
+   A digital preservation of family recipes
+   In loving memory of Jerry & Gloria Rhodes
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #FDF6EC;
+  --cream-dark: #F5EBDA;
+  --brown-dark: #3E2723;
+  --brown-mid: #5D4037;
+  --brown-light: #8D6E63;
+  --red-deep: #8B2500;
+  --red-warm: #B33A1F;
+  --red-light: #D4694A;
+  --gold: #C9922B;
+  --gold-light: #E8C96A;
+  --green-sage: #6B7B4F;
+  --white: #FFFDF9;
+  --shadow: rgba(62, 39, 35, 0.12);
+  --shadow-heavy: rgba(62, 39, 35, 0.22);
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body: 'Georgia', serif;
+  --font-handwritten: 'Brush Script MT', 'Segoe Script', 'Apple Chancery', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--brown-dark);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* --- Decorative Background Texture --- */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(201, 146, 43, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(179, 58, 31, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(139, 37, 0, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Header --- */
+.header {
+  position: relative;
+  text-align: center;
+  padding: 3rem 1.5rem 2.5rem;
+  background: linear-gradient(175deg, var(--brown-dark) 0%, var(--red-deep) 60%, var(--brown-mid) 100%);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.015) 20px, rgba(255,255,255,0.015) 40px);
+  pointer-events: none;
+}
+
+.header-flame {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(232, 201, 106, 0.5));
+}
+
+.header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 3px 6px rgba(0,0,0,0.4);
+  margin-bottom: 0.3rem;
+  position: relative;
+}
+
+.header h1 .bbq {
+  color: var(--gold-light);
+}
+
+.header-subtitle {
+  font-family: var(--font-handwritten);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--gold-light);
+  opacity: 0.95;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.header-divider {
+  width: 80px;
+  height: 3px;
+  background: var(--gold);
+  margin: 0.8rem auto;
+  border-radius: 2px;
+}
+
+.header-dedication {
+  max-width: 600px;
+  margin: 0.8rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+/* --- Navigation --- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--brown-dark);
+  padding: 0;
+  box-shadow: 0 3px 12px var(--shadow-heavy);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 0.85rem 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.nav a:hover, .nav a:focus {
+  background: var(--red-deep);
+  color: var(--gold-light);
+}
+
+.nav a .nav-emoji {
+  margin-right: 0.3rem;
+}
+
+/* --- Main Content --- */
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* --- Section Headers --- */
+.section-header {
+  text-align: center;
+  margin: 3rem 0 2rem;
+  padding-top: 1rem;
+}
+
+.section-header:first-child {
+  margin-top: 1rem;
+}
+
+.section-emoji {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--red-deep);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.3rem;
+}
+
+.section-header p {
+  color: var(--brown-light);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.section-rule {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0.8rem auto 0;
+  border: none;
+}
+
+/* --- Recipe Cards --- */
+.recipe-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--shadow), 0 1px 4px var(--shadow);
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(141, 110, 99, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+  page-break-inside: avoid;
+}
+
+.recipe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--shadow-heavy), 0 2px 8px var(--shadow);
+}
+
+/* Family recipe special styling */
+.recipe-card.family {
+  border: 2px solid var(--gold);
+  background: linear-gradient(170deg, #FFFDF5 0%, #FFF8E7 50%, #FDF6EC 100%);
+  position: relative;
+}
+
+.recipe-card.family::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--red-warm), var(--gold));
+}
+
+/* Card Header */
+.card-header {
+  padding: 1.5rem 1.8rem 1rem;
+  border-bottom: 1px solid rgba(141, 110, 99, 0.1);
+}
+
+.card-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.recipe-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--brown-dark);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.family .recipe-name {
+  color: var(--red-deep);
+}
+
+.badge-family {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: linear-gradient(135deg, var(--gold) 0%, #D4A234 100%);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(201, 146, 43, 0.35);
+  flex-shrink: 0;
+}
+
+.badge-family .badge-icon {
+  font-size: 0.85rem;
+}
+
+.recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--brown-light);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.meta-icon {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.recipe-source {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--brown-light);
+  opacity: 0.85;
+}
+
+.family .recipe-source {
+  color: var(--red-warm);
+  font-family: var(--font-handwritten);
+  font-size: 0.95rem;
+  opacity: 1;
+}
+
+.recipe-description {
+  margin-top: 0.7rem;
+  font-style: italic;
+  color: var(--brown-mid);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.scaled-note {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--green-sage);
+  background: rgba(107, 123, 79, 0.08);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border-left: 3px solid var(--green-sage);
+}
+
+/* Card Body */
+.card-body {
+  padding: 1.2rem 1.8rem 1.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 1.5rem 2rem;
+}
+
+/* Ingredients */
+.ingredients-section {
+  align-self: start;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red-deep);
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.section-label .label-icon {
+  font-size: 1rem;
+}
+
+.ingredients-group-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--brown-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.ingredients-group-label:first-child {
+  margin-top: 0;
+}
+
+.ingredients-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ingredients-list li {
+  padding: 0.3rem 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-bottom: 1px dotted rgba(141, 110, 99, 0.2);
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.ingredients-list li:last-child {
+  border-bottom: none;
+}
+
+.ingredients-list li::before {
+  content: '•';
+  color: var(--red-warm);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+}
+
+.family .ingredients-list li::before {
+  content: '♦';
+  color: var(--gold);
+  font-size: 0.7rem;
+  top: 0.45rem;
+}
+
+/* Instructions */
+.instructions-section {
+  align-self: start;
+}
+
+.instructions-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+
+.instructions-list li {
+  counter-increment: step;
+  padding: 0.6rem 0 0.6rem 2.4rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  position: relative;
+  border-bottom: 1px solid rgba(141, 110, 99, 0.06);
+}
+
+.instructions-list li:last-child {
+  border-bottom: none;
+}
+
+.instructions-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  background: var(--red-deep);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.family .instructions-list li::before {
+  background: var(--gold);
+  color: var(--brown-dark);
+}
+
+/* Card Footer (notes/tips) */
+.card-footer {
+  padding: 0.8rem 1.8rem 1.2rem;
+  border-top: 1px dashed rgba(141, 110, 99, 0.15);
+  background: rgba(141, 110, 99, 0.03);
+}
+
+.card-note, .card-tip {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--brown-mid);
+  margin-bottom: 0.4rem;
+}
+
+.card-note:last-child, .card-tip:last-child {
+  margin-bottom: 0;
+}
+
+.card-note strong, .card-tip strong {
+  color: var(--red-deep);
+}
+
+.card-tip {
+  color: var(--green-sage);
+}
+
+.easy-side {
+  font-size: 0.83rem;
+  color: var(--brown-light);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.easy-side strong {
+  color: var(--brown-mid);
+  font-style: normal;
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem 3rem;
+  background: var(--brown-dark);
+  color: var(--cream);
+}
+
+.footer-flame {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.8rem;
+  opacity: 0.8;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.8;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.footer .footer-names {
+  font-family: var(--font-handwritten);
+  font-size: 1.3rem;
+  color: var(--gold-light);
+  opacity: 1;
+  margin-top: 0.8rem;
+  display: block;
+}
+
+.footer .footer-tagline {
+  font-size: 0.8rem;
+  margin-top: 1rem;
+  opacity: 0.5;
+}
+
+/* --- Responsive --- */
+@media (max-width: 700px) {
+  .card-body {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .card-header {
+    padding: 1.2rem 1.3rem 0.8rem;
+  }
+
+  .card-body {
+    padding: 1rem 1.3rem 1.5rem;
+  }
+
+  .card-footer {
+    padding: 0.8rem 1.3rem 1rem;
+  }
+
+  .header {
+    padding: 2rem 1rem 2rem;
+  }
+
+  .recipe-name {
+    font-size: 1.3rem;
+  }
+
+  .nav a {
+    font-size: 0.78rem;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .main {
+    padding: 1.5rem 1rem 3rem;
+  }
+}
+
+/* --- Print Styles --- */
+@media print {
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+
+  body::before { display: none; }
+
+  .nav { display: none; }
+
+  .header {
+    background: none !important;
+    color: black;
+    padding: 1.5rem 0;
+    border-bottom: 3px double #333;
+  }
+
+  .header h1 { text-shadow: none; color: black; }
+  .header h1 .bbq { color: #8B2500; }
+  .header-subtitle { color: #555; }
+  .header-dedication { color: #555; }
+
+  .main {
+    max-width: 100%;
+    padding: 0.5rem;
+  }
+
+  .recipe-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .recipe-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .recipe-card.family {
+    border: 2px solid #C9922B;
+  }
+
+  .section-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .footer {
+    background: none;
+    color: black;
+    border-top: 2px solid #333;
+    padding: 1rem 0;
+  }
+
+  .footer p { color: #333; }
+  .footer .footer-names { color: #8B2500; }
+
+  a { color: inherit; text-decoration: none; }
+}
+
+/* --- Scroll-to-top --- */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  background: var(--red-deep);
+  color: var(--cream);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px var(--shadow-heavy);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background: var(--red-warm);
+}
+
+/* --- Recipe count badge in nav --- */
+.nav-count {
+  font-size: 0.65rem;
+  background: var(--gold);
+  color: var(--brown-dark);
+  padding: 0.1rem 0.4rem;
+  border-radius: 8px;
+  margin-left: 0.3rem;
+  font-weight: 700;
+  vertical-align: super;
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <span class="header-flame" aria-hidden="true">🔥</span>
+  <h1>Rhodes Real Pit <span class="bbq">BBQ</span></h1>
+  <p class="header-subtitle">Family Cookbook</p>
+  <div class="header-divider"></div>
+  <p class="header-subtitle" style="font-size: clamp(0.9rem, 2.5vw, 1.15rem); margin-top: 0.2rem;">
+    Recipes from the kitchen of Gloria &amp; Jerry Rhodes
+  </p>
+  <p class="header-dedication">
+    In loving memory of Jerry and Gloria Rhodes, whose kitchen fed not just a family,
+    but an entire community. These recipes carry forward the warmth, love, and flavors
+    that made Rhodes Real Pit BBQ a place everyone called home.
+  </p>
+</header>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" aria-label="Recipe categories">
+  <div class="nav-inner">
+    <a href="#family"><span class="nav-emoji">⭐</span>Family Originals<span class="nav-count">3</span></a>
+    <a href="#mains"><span class="nav-emoji">🍽️</span>Mains<span class="nav-count">3</span></a>
+    <a href="#sides"><span class="nav-emoji">🥘</span>Sides &amp; Casseroles<span class="nav-count">1</span></a>
+    <a href="#desserts"><span class="nav-emoji">🥧</span>Desserts &amp; Pies<span class="nav-count">4</span></a>
+  </div>
+</nav>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main">
+
+  <!-- ===== FAMILY ORIGINALS ===== -->
+  <section id="family">
+    <div class="section-header">
+      <span class="section-emoji">⭐</span>
+      <h2>Family Originals</h2>
+      <p>Handwritten recipes passed down through generations</p>
+      <hr class="section-rule">
+    </div>
+
+    <!-- Peanut Butter Pie -->
+    <article class="recipe-card family" id="peanut-butter-pie">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Peanut Butter Pie</h3>
+          <span class="badge-family"><span class="badge-icon">✦</span> Family Recipe</span>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍰</span> ~8 servings (1 pie)</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 8+ hrs (freezing)</span>
+        </div>
+        <p class="recipe-source">Handwritten by Dolores (Da) Robinson Nichols</p>
+        <p class="scaled-note">📝 Originally makes 2 pies (~16 servings), scaled to 1 pie below</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <div class="ingredients-group-label">Scaled — 1 Pie</div>
+          <ul class="ingredients-list">
+            <li>½ cup smooth peanut butter</li>
+            <li>4 oz. cream cheese</li>
+            <li>8 oz. Cool Whip</li>
+            <li>¾ cup sifted powdered sugar</li>
+            <li>1 prepared pie shell</li>
+          </ul>
+          <div class="ingredients-group-label">Original — 2 Pies</div>
+          <ul class="ingredients-list">
+            <li>1 cup smooth peanut butter</li>
+            <li>8 oz. cream cheese</li>
+            <li>16 oz. Cool Whip</li>
+            <li>1½ cup sifted powdered sugar</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Mix peanut butter and cream cheese (add 1 Tbsp Cool Whip to make mixing easier).</li>
+            <li>Add powdered sugar and Cool Whip.</li>
+            <li>Pour into pie shell and cover with foil.</li>
+            <li>Freeze for 8 hours.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Harvest Pot Casserole -->
+    <article class="recipe-card family" id="harvest-pot-casserole">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Harvest Pot Casserole</h3>
+          <span class="badge-family"><span class="badge-icon">✦</span> Family Recipe</span>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~8 servings</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> ~45 min</span>
+          <span class="meta-item"><span class="meta-icon">🌡️</span> 350°F</span>
+        </div>
+        <p class="recipe-source">Handwritten family recipe</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>6 cups hash brown potatoes</li>
+            <li>⅓ cup chopped onion</li>
+            <li>2 cups sour cream</li>
+            <li>½ tsp salt</li>
+            <li>¼ tsp pepper</li>
+            <li>1 lb cooked sausage</li>
+            <li>1 cup shredded cheese</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Combine all ingredients except sausage &amp; cheese.</li>
+            <li>Arrange sausage on top of potato mixture.</li>
+            <li>Cover and bake at 350° for 35 minutes or until bubbly.</li>
+            <li>Remove from oven, sprinkle with cheese.</li>
+            <li>Bake for 5 more minutes.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Yellow Squash Casserole -->
+    <article class="recipe-card family" id="yellow-squash-casserole">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Yellow Squash Casserole</h3>
+          <span class="badge-family"><span class="badge-icon">✦</span> Family Recipe</span>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> ~6-8 servings</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> ~30 min</span>
+          <span class="meta-item"><span class="meta-icon">🌡️</span> 350°F</span>
+        </div>
+        <p class="recipe-source">Handwritten family recipe</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>3 Tbsp butter</li>
+            <li>3 or 4 yellow squash, sliced</li>
+            <li>1 medium onion, chopped</li>
+            <li>1 can (4 oz) chopped green chilies</li>
+            <li>8 to 10 saltine crackers</li>
+            <li>Salt and pepper to taste</li>
+            <li>1½ cups shredded cheese</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>In skillet, melt butter over medium heat.</li>
+            <li>Sauté squash and onions until crisp-tender.</li>
+            <li>Remove from heat. Stir in chilies, crackers, salt &amp; pepper.</li>
+            <li>Spoon into baking dish. Top with cheese.</li>
+            <li>Bake at 350° for 15 to 20 minutes.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== MAINS ===== -->
+  <section id="mains">
+    <div class="section-header">
+      <span class="section-emoji">🍽️</span>
+      <h2>Mains</h2>
+      <p>Hearty dishes that bring everyone to the table</p>
+      <hr class="section-rule">
+    </div>
+
+    <!-- Shrimp and Grits -->
+    <article class="recipe-card" id="shrimp-and-grits">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Shrimp and Grits</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 6 servings</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 30 min hands-on</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 35 min total</span>
+        </div>
+        <p class="recipe-source">Southern Living, Feb 2010 — by Natalie Kelly Brown</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>1½ lb. unpeeled, large raw shrimp (31/40 count)</li>
+            <li>1 lb. fresh asparagus</li>
+            <li>3 cups chicken broth</li>
+            <li>1 cup uncooked quick-cooking grits</li>
+            <li>½ cup half-and-half</li>
+            <li>4 Tbsp. butter, divided</li>
+            <li>1 (8-oz.) package sliced fresh mushrooms</li>
+            <li>1 bunch green onions, cut into ½-inch pieces</li>
+            <li>½ tsp. dried thyme</li>
+            <li>½ tsp. salt</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Peel shrimp; devein, if desired. Snap off and discard tough ends of asparagus. Cut asparagus into 1-inch pieces.</li>
+            <li>Bring chicken broth to a boil in a medium saucepan over medium-high heat; whisk in grits and half-and-half. Cook, whisking constantly, 7 minutes or until thickened. Remove from heat. Stir in 2 Tbsp. butter. Keep warm.</li>
+            <li>Melt remaining 2 Tbsp. butter in a large skillet over medium-high heat. Add asparagus, mushrooms, green onions, and thyme, and sauté 3 to 4 minutes. Add shrimp, and cook 2 to 3 minutes. Stir in salt; cook 3 minutes or just until shrimp turn pink. Serve immediately over warm grits.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card-footer">
+        <p class="easy-side"><strong>Easy Side:</strong> Gently toss chopped fresh spinach leaves, toasted pecans, and thinly sliced onions with bottled balsamic vinaigrette.</p>
+      </div>
+    </article>
+
+    <!-- Mexican Beef 'n' Rice -->
+    <article class="recipe-card" id="mexican-beef-rice">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Mexican Beef 'n' Rice</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 6 servings</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 24 min hands-on</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 24 min total</span>
+        </div>
+        <p class="recipe-source">Southern Living, Feb 2010</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>1½ lb. lean ground beef</li>
+            <li>½ cup chopped onion</li>
+            <li>1 (15.5-oz.) can black beans, drained and rinsed</li>
+            <li>1 cup refrigerated salsa</li>
+            <li>2 Tbsp. chopped fresh cilantro</li>
+            <li>1 Tbsp. fresh lime juice</li>
+            <li>1 (8.5-oz.) pouch ready-to-serve whole-grain Santa Fe rice</li>
+            <li>Toppings: cilantro, salsa, guacamole, shredded Cheddar cheese</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Cook ground beef and onion in a large skillet over medium-high heat, stirring often, 6 to 8 minutes or until meat crumbles and is no longer pink; drain. Wipe skillet clean.</li>
+            <li>Combine ground beef mixture, beans, and next 3 ingredients in skillet, and cook 3 to 4 minutes or until thoroughly heated.</li>
+            <li>Prepare Santa Fe rice according to package directions. Stir into beef mixture. Serve with desired toppings.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card-footer">
+        <p class="easy-side"><strong>Easy Side:</strong> Prepare 1 (19-oz.) package white cornbread mix according to package directions, stirring 1 cup freshly grated Monterey Jack cheese and 1 jalapeño pepper, seeded and finely chopped, into batter.</p>
+      </div>
+    </article>
+
+    <!-- Chicken Parmesan Pizza -->
+    <article class="recipe-card" id="chicken-parm-pizza">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Chicken Parmesan Pizza</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 4 servings</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 15 min hands-on</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 30 min total</span>
+        </div>
+        <p class="recipe-source">Southern Living, Feb 2010</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>1 (10-oz.) package frozen garlic bread loaf</li>
+            <li>½ cup canned pizza sauce</li>
+            <li>6 deli fried chicken strips</li>
+            <li>1 cup (4 oz.) shredded Italian three-cheese blend</li>
+            <li>2 Tbsp. chopped fresh basil</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Preheat oven to 400°. Arrange garlic bread, buttered sides up, on a baking sheet.</li>
+            <li>Bake at 400° for 8 to 9 minutes or until bread is lightly browned. Spread pizza sauce over garlic bread.</li>
+            <li>Cut chicken strips into ½-inch pieces, and arrange over pizza sauce. Sprinkle with cheese and basil.</li>
+            <li>Bake at 400° for 8 to 10 minutes or until cheese melts. Serve immediately.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card-footer">
+        <p class="easy-side"><strong>Easy Side:</strong> Toss together romaine lettuce, freshly cracked pepper, and grated Parmesan cheese; toss with your favorite bottled Caesar dressing. Sprinkle with croutons.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== SIDES & CASSEROLES ===== -->
+  <section id="sides">
+    <div class="section-header">
+      <span class="section-emoji">🥘</span>
+      <h2>Sides &amp; Casseroles</h2>
+      <p>The dishes that make a meal feel like Sunday dinner</p>
+      <hr class="section-rule">
+    </div>
+
+    <!-- Classic Sweet Potato Casserole -->
+    <article class="recipe-card" id="sweet-potato-casserole">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Classic Sweet Potato Casserole</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 6-8 servings</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 20 min hands-on</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 2 hr 40 min total</span>
+        </div>
+        <p class="recipe-source">Southern Living, Dec 2009 — Paden Reich &amp; Jennifer Reich, Birmingham, Alabama</p>
+        <p class="recipe-description">"This mouthwatering casserole will satisfy lovers of crunchy pecans and cornflakes as well as marshmallows."</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <div class="ingredients-group-label">Casserole</div>
+          <ul class="ingredients-list">
+            <li>4½ lb. sweet potatoes</li>
+            <li>1 cup granulated sugar</li>
+            <li>½ cup butter, softened</li>
+            <li>¼ cup milk</li>
+            <li>2 large eggs</li>
+            <li>1 tsp. vanilla extract</li>
+            <li>¼ tsp. salt</li>
+          </ul>
+          <div class="ingredients-group-label">Topping</div>
+          <ul class="ingredients-list">
+            <li>1¼ cups cornflakes cereal, crushed</li>
+            <li>¼ cup chopped pecans</li>
+            <li>1 Tbsp. brown sugar</li>
+            <li>1 Tbsp. butter, melted</li>
+            <li>1½ cups miniature marshmallows</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Preheat oven to 400°. Bake sweet potatoes at 400° for 1 hour or until tender. Let stand until cool to touch (about 20 minutes); peel and mash sweet potatoes. Reduce oven temperature to 350°.</li>
+            <li>Beat mashed sweet potatoes, granulated sugar, and next 5 ingredients at medium speed with an electric mixer until smooth. Spoon potato mixture into a greased 11- x 7-inch baking dish.</li>
+            <li>Combine cornflakes cereal and next 3 ingredients in a small bowl. Sprinkle over casserole in diagonal rows 2 inches apart.</li>
+            <li>Bake at 350° for 30 minutes. Remove from oven; let stand 10 minutes. Sprinkle marshmallows in alternate rows between cornflake mixture; bake 10 minutes. Let stand 10 minutes before serving.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== DESSERTS & PIES ===== -->
+  <section id="desserts">
+    <div class="section-header">
+      <span class="section-emoji">🥧</span>
+      <h2>Desserts &amp; Pies</h2>
+      <p>Sweet endings and the pies that made the restaurant famous</p>
+      <hr class="section-rule">
+    </div>
+
+    <!-- Key Lime Pie -->
+    <article class="recipe-card" id="key-lime-pie">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Key Lime Pie</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 8 servings</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 10 min hands-on</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 4 hr 27 min total</span>
+        </div>
+        <p class="recipe-source">Southern Living</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>1 (14-oz.) can fat-free sweetened condensed milk</li>
+            <li>¾ cup egg substitute</li>
+            <li>½ cup fresh Key lime juice*</li>
+            <li>2 tsp. Key lime zest*</li>
+            <li>1 (6-oz.) reduced-fat ready-made graham cracker crust</li>
+            <li>1 (8-oz.) container fat-free frozen whipped topping, thawed</li>
+            <li>Garnish: lime peel strips</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Preheat oven to 350°. Whisk together first 4 ingredients until well blended. Pour mixture into piecrust; place pie on a baking sheet.</li>
+            <li>Bake at 350° for 17 minutes or until pie is set. Remove pie from baking sheet to a wire rack, and let pie cool completely (about 1 hour).</li>
+            <li>Chill 3 to 24 hours. Top with whipped topping just before serving. Garnish, if desired.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card-footer">
+        <p class="card-note"><strong>Note:</strong> *Regular fresh lime juice and zest may be substituted.</p>
+        <p class="card-tip"><strong>💡 Try it with Lemon!</strong> Substitute fresh lemon juice for lime juice and lemon zest for lime zest.</p>
+      </div>
+    </article>
+
+    <!-- Lemon-Raspberry Mousse Squares -->
+    <article class="recipe-card" id="lemon-raspberry-mousse">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Lemon-Raspberry Mousse Squares</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 12 servings (scaled to ~8 below)</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 15 min prep</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 4 hr 15 min total</span>
+        </div>
+        <p class="recipe-source">Kraft / Nabisco</p>
+        <p class="scaled-note">📝 Original recipe serves 12 — shown below. Gelatin doesn't scale perfectly, so keep these quantities and enjoy extras!</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <div class="ingredients-group-label">Original (12 servings)</div>
+          <ul class="ingredients-list">
+            <li>48 NILLA Wafers, divided</li>
+            <li>¾ cup boiling water</li>
+            <li>1 pkg. (3 oz.) JELL-O Lemon Flavor Gelatin</li>
+            <li>1 cup ice cubes</li>
+            <li>1 pkg. (8 oz.) PHILADELPHIA Cream Cheese, softened</li>
+            <li>¼ cup sugar</li>
+            <li>2 tsp. lemon zest</li>
+            <li>1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
+            <li>⅓ cup raspberry preserves</li>
+            <li>1½ cups fresh fruit</li>
+          </ul>
+          <div class="ingredients-group-label">Scaled (~8 servings)</div>
+          <ul class="ingredients-list">
+            <li>32 NILLA Wafers, divided</li>
+            <li>½ cup boiling water</li>
+            <li>1 pkg. (3 oz.) JELL-O Lemon Gelatin (keep full)</li>
+            <li>⅔ cup ice cubes</li>
+            <li>5-6 oz. PHILADELPHIA Cream Cheese, softened</li>
+            <li>2½ Tbsp sugar</li>
+            <li>1½ tsp. lemon zest</li>
+            <li>5-6 oz. COOL WHIP Whipped Topping, thawed, divided</li>
+            <li>3 Tbsp raspberry preserves</li>
+            <li>1 cup fresh fruit</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Stand 16 wafers around edge of plastic wrap-lined 8-inch square pan. Add boiling water to gelatin mix; stir 2 min. until completely dissolved. Stir in ice until melted.</li>
+            <li>Beat cream cheese, sugar, and lemon zest in large bowl with mixer until blended. Gradually beat in gelatin. Whisk in about 2 cups COOL WHIP (or proportional amount if scaling).</li>
+            <li>Pour half the gelatin mixture into prepared pan; cover with 16 wafers. Microwave preserves on HIGH 15 sec. or until melted; brush onto wafers. Top with remaining gelatin mixture and remaining wafers.</li>
+            <li>Refrigerate 4 hours or until firm. Invert dessert onto plate; top with remaining COOL WHIP and fresh fruit.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Jell-O Oreo Pudding Pie -->
+    <article class="recipe-card" id="oreo-pudding-pie">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Jell-O Oreo Pudding Pie</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 10 servings</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 10 min prep</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 4+ hrs (chill)</span>
+        </div>
+        <p class="recipe-source">OREO Pie Crust lid</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>2½ cups cold milk</li>
+            <li>2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling</li>
+            <li>1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
+            <li>1 OREO Pie Crust (6 oz.)</li>
+            <li>5 OREO Chocolate Sandwich Cookies, halved</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Pour milk into large bowl. Add dry pudding mixes. Beat with wire whisk 2 minutes or until well blended. Gently stir in half of the whipped topping.</li>
+            <li>Pour into pie crust.</li>
+            <li>Refrigerate 4 hours or until set. Garnish with remaining whipped topping and cookie halves just before serving. Store leftover pie in refrigerator.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card-footer">
+        <p class="card-tip"><strong>💡 Great Substitute:</strong> Substitute HONEY MAID Graham Pie Crust for the OREO Pie Crust.</p>
+      </div>
+    </article>
+
+    <!-- Oreo Ice Cream Shop Pie -->
+    <article class="recipe-card" id="oreo-ice-cream-pie">
+      <div class="card-header">
+        <div class="card-header-top">
+          <h3 class="recipe-name">Oreo Ice Cream Shop Pie</h3>
+        </div>
+        <div class="recipe-meta">
+          <span class="meta-item"><span class="meta-icon">🍽️</span> 10 servings</span>
+          <span class="meta-item"><span class="meta-icon">✋</span> 15 min prep</span>
+          <span class="meta-item"><span class="meta-icon">🕐</span> 4+ hrs (freeze)</span>
+        </div>
+        <p class="recipe-source">OREO Pie Crust lid</p>
+      </div>
+      <div class="card-body">
+        <div class="ingredients-section">
+          <div class="section-label"><span class="label-icon">📋</span> Ingredients</div>
+          <ul class="ingredients-list">
+            <li>½ cup hot fudge dessert topping, divided</li>
+            <li>1 OREO Pie Crust (6 oz.)</li>
+            <li>1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided</li>
+            <li>1¼ cups cold milk</li>
+            <li>2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding &amp; Pie Filling</li>
+          </ul>
+        </div>
+        <div class="instructions-section">
+          <div class="section-label"><span class="label-icon">👩‍🍳</span> Instructions</div>
+          <ol class="instructions-list">
+            <li>Remove 2 Tbsp. of the fudge topping; set aside. Spoon remaining topping into crust; spread to evenly cover bottom of crust. Top with half of the whipped topping; freeze 10 minutes.</li>
+            <li>Pour milk into large bowl. Add dry pudding mixes. Beat with wire whisk 2 minutes or until well blended. (Mixture will be thick.) Gently stir in remaining whipped topping. Spoon over whipped topping layer in crust; freeze 10 minutes.</li>
+            <li>Freeze 4 hours or until firm. Remove pie from freezer 15 minutes before serving. Drizzle with remaining fudge topping. Store leftover pie in freezer.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <span class="footer-flame" aria-hidden="true">🔥</span>
+  <p>
+    These recipes were collected and preserved from handwritten family recipe cards
+    and Southern Living magazine clippings kept in the kitchen of Rhodes Real Pit BBQ.
+  </p>
+  <span class="footer-names">In loving memory of Jerry &amp; Gloria Rhodes</span>
+  <p class="footer-tagline">A family's love, measured in cups, tablespoons, and pinches of salt.</p>
+</footer>
+
+<!-- Scroll to top button -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// Show/hide scroll-to-top button
+const scrollBtn = document.getElementById('scrollTop');
+let ticking = false;
+window.addEventListener('scroll', function() {
+  if (!ticking) {
+    window.requestAnimationFrame(function() {
+      if (window.scrollY > 400) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+
+// Smooth highlight when navigating to a section
+document.querySelectorAll('.nav a').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const navHeight = document.querySelector('.nav').offsetHeight;
+        const y = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>

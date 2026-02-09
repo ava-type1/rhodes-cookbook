@@ -1,0 +1,382 @@
+{
+  "cookbook": {
+    "title": "Rhodes Real Pit BBQ — Family Cookbook",
+    "subtitle": "Recipes from the kitchen of Gloria & Jerry Rhodes",
+    "dedication": "In loving memory of Jerry and Gloria Rhodes, whose kitchen fed not just a family, but a community."
+  },
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Peanut Butter Pie",
+      "category": "family",
+      "familyRecipe": true,
+      "source": "Handwritten by Dolores (Da) Robinson Nichols",
+      "servings": "~8 servings (1 pie)",
+      "scaledNote": "Originally makes 2 pies (~16 servings), scaled to 1 pie",
+      "prepTime": null,
+      "totalTime": "8+ hours (freezing)",
+      "description": null,
+      "easySide": null,
+      "ingredients": {
+        "scaled": [
+          "½ cup smooth peanut butter",
+          "4 oz. cream cheese",
+          "8 oz. Cool Whip",
+          "¾ cup sifted powdered sugar",
+          "1 prepared pie shell"
+        ],
+        "original": [
+          "1 cup smooth peanut butter",
+          "8 oz. cream cheese",
+          "16 oz. Cool Whip",
+          "1½ cup sifted powdered sugar"
+        ]
+      },
+      "instructions": [
+        "Mix peanut butter and cream cheese (add 1 Tbsp Cool Whip to make mixing easier).",
+        "Add powdered sugar and Cool Whip.",
+        "Pour into pie shell and cover with foil.",
+        "Freeze for 8 hours."
+      ],
+      "notes": null,
+      "tip": null
+    },
+    {
+      "id": 2,
+      "name": "Harvest Pot Casserole",
+      "category": "family",
+      "familyRecipe": true,
+      "source": "Handwritten family recipe",
+      "servings": "~8 servings",
+      "scaledNote": null,
+      "prepTime": null,
+      "totalTime": "~45 min",
+      "description": null,
+      "easySide": null,
+      "ingredients": {
+        "main": [
+          "6 cups hash brown potatoes",
+          "⅓ cup chopped onion",
+          "2 cups sour cream",
+          "½ tsp salt",
+          "¼ tsp pepper",
+          "1 lb cooked sausage",
+          "1 cup shredded cheese"
+        ]
+      },
+      "instructions": [
+        "Combine all ingredients except sausage & cheese.",
+        "Arrange sausage on top of potato mixture.",
+        "Cover and bake at 350° for 35 minutes or until bubbly.",
+        "Remove from oven, sprinkle with cheese.",
+        "Bake for 5 more minutes."
+      ],
+      "notes": null,
+      "tip": null
+    },
+    {
+      "id": 3,
+      "name": "Yellow Squash Casserole",
+      "category": "family",
+      "familyRecipe": true,
+      "source": "Handwritten family recipe",
+      "servings": "~6-8 servings",
+      "scaledNote": null,
+      "prepTime": null,
+      "totalTime": "~30 min",
+      "description": null,
+      "easySide": null,
+      "ingredients": {
+        "main": [
+          "3 Tbsp butter",
+          "3 or 4 yellow squash, sliced",
+          "1 medium onion, chopped",
+          "1 can (4 oz) chopped green chilies",
+          "8 to 10 saltine crackers",
+          "Salt and pepper to taste",
+          "1½ cups shredded cheese"
+        ]
+      },
+      "instructions": [
+        "In skillet, melt butter over medium heat.",
+        "Sauté squash and onions until crisp-tender.",
+        "Remove from heat. Stir in chilies, crackers, salt & pepper.",
+        "Spoon into baking dish. Top with cheese.",
+        "Bake at 350° for 15 to 20 minutes."
+      ],
+      "notes": null,
+      "tip": null
+    },
+    {
+      "id": 4,
+      "name": "Shrimp and Grits",
+      "category": "mains",
+      "familyRecipe": false,
+      "source": "Southern Living, Feb 2010 — by Natalie Kelly Brown",
+      "servings": "6 servings",
+      "scaledNote": null,
+      "prepTime": "30 min",
+      "totalTime": "35 min",
+      "description": null,
+      "easySide": "Gently toss chopped fresh spinach leaves, toasted pecans, and thinly sliced onions with bottled balsamic vinaigrette.",
+      "ingredients": {
+        "main": [
+          "1½ lb. unpeeled, large raw shrimp (31/40 count)",
+          "1 lb. fresh asparagus",
+          "3 cups chicken broth",
+          "1 cup uncooked quick-cooking grits",
+          "½ cup half-and-half",
+          "4 Tbsp. butter, divided",
+          "1 (8-oz.) package sliced fresh mushrooms",
+          "1 bunch green onions, cut into ½-inch pieces",
+          "½ tsp. dried thyme",
+          "½ tsp. salt"
+        ]
+      },
+      "instructions": [
+        "Peel shrimp; devein, if desired. Snap off and discard tough ends of asparagus. Cut asparagus into 1-inch pieces.",
+        "Bring chicken broth to a boil in a medium saucepan over medium-high heat; whisk in grits and half-and-half. Cook, whisking constantly, 7 minutes or until thickened. Remove from heat. Stir in 2 Tbsp. butter. Keep warm.",
+        "Melt remaining 2 Tbsp. butter in a large skillet over medium-high heat. Add asparagus, mushrooms, green onions, and thyme, and sauté 3 to 4 minutes. Add shrimp, and cook 2 to 3 minutes. Stir in salt; cook 3 minutes or just until shrimp turn pink. Serve immediately over warm grits."
+      ],
+      "notes": null,
+      "tip": null
+    },
+    {
+      "id": 5,
+      "name": "Mexican Beef 'n' Rice",
+      "category": "mains",
+      "familyRecipe": false,
+      "source": "Southern Living, Feb 2010",
+      "servings": "6 servings",
+      "scaledNote": null,
+      "prepTime": "24 min",
+      "totalTime": "24 min",
+      "description": null,
+      "easySide": "Prepare 1 (19-oz.) package white cornbread mix according to package directions, stirring 1 cup freshly grated Monterey Jack cheese and 1 jalapeño pepper, seeded and finely chopped, into batter.",
+      "ingredients": {
+        "main": [
+          "1½ lb. lean ground beef",
+          "½ cup chopped onion",
+          "1 (15.5-oz.) can black beans, drained and rinsed",
+          "1 cup refrigerated salsa",
+          "2 Tbsp. chopped fresh cilantro",
+          "1 Tbsp. fresh lime juice",
+          "1 (8.5-oz.) pouch ready-to-serve whole-grain Santa Fe rice",
+          "Toppings: chopped fresh cilantro, salsa, guacamole, shredded Cheddar cheese"
+        ]
+      },
+      "instructions": [
+        "Cook ground beef and onion in a large skillet over medium-high heat, stirring often, 6 to 8 minutes or until meat crumbles and is no longer pink; drain. Wipe skillet clean.",
+        "Combine ground beef mixture, beans, and next 3 ingredients in skillet, and cook 3 to 4 minutes or until thoroughly heated.",
+        "Prepare Santa Fe rice according to package directions. Stir into beef mixture. Serve with desired toppings."
+      ],
+      "notes": null,
+      "tip": null
+    },
+    {
+      "id": 6,
+      "name": "Chicken Parmesan Pizza",
+      "category": "mains",
+      "familyRecipe": false,
+      "source": "Southern Living, Feb 2010",
+      "servings": "4 servings",
+      "scaledNote": null,
+      "prepTime": "15 min",
+      "totalTime": "30 min",
+      "description": null,
+      "easySide": "Toss together romaine lettuce, freshly cracked pepper, and grated Parmesan cheese; toss with your favorite bottled Caesar dressing. Sprinkle with croutons.",
+      "ingredients": {
+        "main": [
+          "1 (10-oz.) package frozen garlic bread loaf",
+          "½ cup canned pizza sauce",
+          "6 deli fried chicken strips",
+          "1 cup (4 oz.) shredded Italian three-cheese blend",
+          "2 Tbsp. chopped fresh basil"
+        ]
+      },
+      "instructions": [
+        "Preheat oven to 400°. Arrange garlic bread, buttered sides up, on a baking sheet.",
+        "Bake at 400° for 8 to 9 minutes or until bread is lightly browned. Spread pizza sauce over garlic bread.",
+        "Cut chicken strips into ½-inch pieces, and arrange over pizza sauce. Sprinkle with cheese and basil.",
+        "Bake at 400° for 8 to 10 minutes or until cheese melts. Serve immediately."
+      ],
+      "notes": null,
+      "tip": null
+    },
+    {
+      "id": 7,
+      "name": "Classic Sweet Potato Casserole",
+      "category": "sides",
+      "familyRecipe": false,
+      "source": "Southern Living, Dec 2009 — Paden Reich & Jennifer Reich, Birmingham, Alabama",
+      "servings": "6-8 servings",
+      "scaledNote": null,
+      "prepTime": "20 min",
+      "totalTime": "2 hr 40 min",
+      "description": "This mouthwatering casserole will satisfy lovers of crunchy pecans and cornflakes as well as marshmallows.",
+      "easySide": null,
+      "ingredients": {
+        "main": [
+          "4½ lb. sweet potatoes",
+          "1 cup granulated sugar",
+          "½ cup butter, softened",
+          "¼ cup milk",
+          "2 large eggs",
+          "1 tsp. vanilla extract",
+          "¼ tsp. salt"
+        ],
+        "topping": [
+          "1¼ cups cornflakes cereal, crushed",
+          "¼ cup chopped pecans",
+          "1 Tbsp. brown sugar",
+          "1 Tbsp. butter, melted",
+          "1½ cups miniature marshmallows"
+        ]
+      },
+      "instructions": [
+        "Preheat oven to 400°. Bake sweet potatoes at 400° for 1 hour or until tender. Let stand until cool to touch (about 20 minutes); peel and mash sweet potatoes. Reduce oven temperature to 350°.",
+        "Beat mashed sweet potatoes, granulated sugar, and next 5 ingredients at medium speed with an electric mixer until smooth. Spoon potato mixture into a greased 11- x 7-inch baking dish.",
+        "Combine cornflakes cereal and next 3 ingredients in a small bowl. Sprinkle over casserole in diagonal rows 2 inches apart.",
+        "Bake at 350° for 30 minutes. Remove from oven; let stand 10 minutes. Sprinkle marshmallows in alternate rows between cornflake mixture; bake 10 minutes. Let stand 10 minutes before serving."
+      ],
+      "notes": null,
+      "tip": null
+    },
+    {
+      "id": 8,
+      "name": "Key Lime Pie",
+      "category": "desserts",
+      "familyRecipe": false,
+      "source": "Southern Living",
+      "servings": "8 servings",
+      "scaledNote": null,
+      "prepTime": "10 min",
+      "totalTime": "4 hr 27 min",
+      "description": null,
+      "easySide": null,
+      "ingredients": {
+        "main": [
+          "1 (14-oz.) can fat-free sweetened condensed milk",
+          "¾ cup egg substitute",
+          "½ cup fresh Key lime juice",
+          "2 tsp. Key lime zest",
+          "1 (6-oz.) reduced-fat ready-made graham cracker crust",
+          "1 (8-oz.) container fat-free frozen whipped topping, thawed",
+          "Garnish: lime peel strips"
+        ]
+      },
+      "instructions": [
+        "Preheat oven to 350°. Whisk together first 4 ingredients until well blended. Pour mixture into piecrust; place pie on a baking sheet.",
+        "Bake at 350° for 17 minutes or until pie is set. Remove pie from baking sheet to a wire rack, and let pie cool completely (about 1 hour).",
+        "Chill 3 to 24 hours. Top with whipped topping just before serving. Garnish, if desired."
+      ],
+      "notes": "Regular fresh lime juice and zest may be substituted.",
+      "tip": "Try it with Lemon! Substitute fresh lemon juice for lime juice and lemon zest for lime zest."
+    },
+    {
+      "id": 9,
+      "name": "Lemon-Raspberry Mousse Squares",
+      "category": "desserts",
+      "familyRecipe": false,
+      "source": "Kraft/Nabisco",
+      "servings": "12 servings (scaled to ~8 below)",
+      "scaledNote": "Original recipe serves 12. Scaled version below serves ~8. Note: gelatin doesn't scale perfectly — original quantities also included.",
+      "prepTime": "15 min",
+      "totalTime": "4 hr 15 min (incl. refrigeration)",
+      "description": null,
+      "easySide": null,
+      "ingredients": {
+        "original_12_servings": [
+          "48 NILLA Wafers, divided",
+          "¾ cup boiling water",
+          "1 pkg. (3 oz.) JELL-O Lemon Flavor Gelatin",
+          "1 cup ice cubes",
+          "1 pkg. (8 oz.) PHILADELPHIA Cream Cheese, softened",
+          "¼ cup sugar",
+          "2 tsp. lemon zest",
+          "1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided",
+          "⅓ cup raspberry preserves",
+          "1½ cups fresh fruit"
+        ],
+        "scaled_8_servings": [
+          "32 NILLA Wafers, divided",
+          "½ cup boiling water",
+          "1 pkg. (3 oz.) JELL-O Lemon Flavor Gelatin (keep full — doesn't scale well)",
+          "⅔ cup ice cubes",
+          "5-6 oz. PHILADELPHIA Cream Cheese, softened",
+          "2½ Tbsp sugar",
+          "1½ tsp. lemon zest",
+          "5-6 oz. COOL WHIP Whipped Topping, thawed, divided",
+          "3 Tbsp raspberry preserves",
+          "1 cup fresh fruit"
+        ]
+      },
+      "instructions": [
+        "Stand 16 wafers around edge of plastic wrap-lined 8-inch square pan. Add boiling water to gelatin mix; stir 2 min. until completely dissolved. Stir in ice until melted.",
+        "Beat cream cheese, sugar, and lemon zest in large bowl with mixer until blended. Gradually beat in gelatin. Whisk in about 2 cups COOL WHIP (or proportional amount if scaling).",
+        "Pour half the gelatin mixture into prepared pan; cover with 16 wafers. Microwave preserves on HIGH 15 sec. or until melted; brush onto wafers. Top with remaining gelatin mixture and wafers.",
+        "Refrigerate 4 hours or until firm. Invert dessert onto plate; top with remaining COOL WHIP and fruit."
+      ],
+      "notes": "Gelatin doesn't scale perfectly. Original 12-serving version is recommended for best results.",
+      "tip": null
+    },
+    {
+      "id": 10,
+      "name": "Jell-O Oreo Pudding Pie",
+      "category": "desserts",
+      "familyRecipe": false,
+      "source": "OREO Pie Crust lid",
+      "servings": "10 servings",
+      "scaledNote": null,
+      "prepTime": "10 min plus refrigerating",
+      "totalTime": "4+ hours",
+      "description": null,
+      "easySide": null,
+      "ingredients": {
+        "main": [
+          "2½ cups cold milk",
+          "2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding & Pie Filling",
+          "1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided",
+          "1 OREO Pie Crust (6 oz.)",
+          "5 OREO Chocolate Sandwich Cookies, halved"
+        ]
+      },
+      "instructions": [
+        "Pour milk into large bowl. Add dry pudding mixes. Beat with wire whisk 2 minutes or until well blended. Gently stir in half of the whipped topping.",
+        "Pour into pie crust.",
+        "Refrigerate 4 hours or until set. Garnish with remaining whipped topping and cookie halves just before serving. Store leftover pie in refrigerator."
+      ],
+      "notes": null,
+      "tip": "Great Substitute: Substitute HONEY MAID Graham Pie Crust for the OREO Pie Crust."
+    },
+    {
+      "id": 11,
+      "name": "Oreo Ice Cream Shop Pie",
+      "category": "desserts",
+      "familyRecipe": false,
+      "source": "OREO Pie Crust lid",
+      "servings": "10 servings",
+      "scaledNote": null,
+      "prepTime": "15 min plus freezing",
+      "totalTime": "4+ hours",
+      "description": null,
+      "easySide": null,
+      "ingredients": {
+        "main": [
+          "½ cup hot fudge dessert topping, divided",
+          "1 OREO Pie Crust (6 oz.)",
+          "1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided",
+          "1¼ cups cold milk",
+          "2 pkg. (4-serving size each) JELL-O OREO Flavor Instant Pudding & Pie Filling"
+        ]
+      },
+      "instructions": [
+        "Remove 2 Tbsp. of the fudge topping; set aside. Spoon remaining topping into crust; spread to evenly cover bottom of crust. Top with half of the whipped topping; freeze 10 minutes.",
+        "Pour milk into large bowl. Add dry pudding mixes. Beat with wire whisk 2 minutes or until well blended. (Mixture will be thick.) Gently stir in remaining whipped topping. Spoon over whipped topping layer in crust; freeze 10 minutes.",
+        "Freeze 4 hours or until firm. Remove pie from freezer 15 minutes before serving. Drizzle with remaining fudge topping. Store leftover pie in freezer."
+      ],
+      "notes": null,
+      "tip": null
+    }
+  ]
+}
